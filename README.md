@@ -1,6 +1,6 @@
 # Thesis
 
-This repository contains my Bachelor's Thesis written with the [LaTeX template of the UAS St. Pölten](https://www.overleaf.com/latex/templates/bachelors-thesis-template-data-science-and-business-analytics-2022/wmyzdmszrjbp). Below are instructions for setting up the environment and working with LaTeX files.
+This repository contains my Bachelor's Thesis written with the provided [LaTeX template of the UAS St. Pölten](https://www.overleaf.com/project/5ca7148bbb9d2718332816e3). Below are instructions for setting up the environment and working with LaTeX files.
 
 ## Prerequisites
 
@@ -24,9 +24,9 @@ This repository contains my Bachelor's Thesis written with the [LaTeX template o
 
 ## Building the Project
 
-1. Clone this repository or download it from [here]():
+1. Clone this repository or download it from [here](https://github.com/frvnzz/Thesis/archive/refs/heads/main.zip):
    ```sh
-   git clone https://github.com/<username>/<repo>
+   git clone https://github.com/frvnzz/Thesis.git
    cd <RepoName>
    ```
 

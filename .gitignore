@@ -295,14 +295,27 @@ TSWLatexianTemp*
 # xwatermark package
 *.xwm
 
-# macOS-specific files
-.DS_Store
-._*
-.Spotlight-V100
-.Trashes
-.AppleDouble
-.LSOverride
+# macOS system files
+*.DS_Store
+*.DS_Store?
+*._*
+*.Spotlight-V100
+*.Trashes
+*ehthumbs.db
+*Thumbs.db
+*.AppleDouble
+*.LSOverride
 Icon?
+
+# macOS IDE files
+*.swp
+*.swo
+xcuserdata/
+*.xcworkspace
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+*.pbxuser
 
 # REVTeX puts footnotes in the bibliography by default, unless the nofootinbib
 # option is specified. Footnotes are the stored in a file with suffix Notes.bib.
