@@ -1,16 +1,30 @@
 
 % setup page dimensions for titlepage
-\newgeometry{left=2.4cm,right=2.4cm,bottom=2.5cm,top=2cm}
+\newgeometry{left=2.4cm,right=2.4cm,bottom=2.5cm,top=6cm}
 
 
 % first titlepage
 \pagestyle{empty}
 
-\begin{figure}[H]
-\vspace*{-2.5cm}
-\hspace*{2.5cm}
-\includegraphics[keepaspectratio, width=1.4\textwidth, right]{TemplateElements/fhLogo3.png}
-\end{figure}
+%\begin{figure}[H]
+%\vspace*{-2.5cm}
+%\hspace*{2.5cm}
+%\includegraphics[keepaspectratio, width=1.4\textwidth, right]{TemplateElements/fhLogo3.png}
+%\end{figure}
+
+\AddToShipoutPicture*{%
+  \put(0,0){%
+    \parbox[b][\paperheight]{\paperwidth}{%
+      \vfill
+      \centering
+      \includegraphics[width=\paperwidth,height=\paperheight]{TemplateElements/DMDT_EN.png}%
+      \vfill
+    }%
+  }%
+}
+
+\thispagestyle{empty} % optional: Kopf-/Fußzeilen entfernen
+\noindent 
 
 
 
@@ -25,7 +39,7 @@
 \LARGE{{\color{FH2}{\fontsize{16}{24} \selectfont \subTitle\\}}}
 \end{minipage}
 
-\vspace{1cm}
+%\vspace{1cm}
 
 
 \ifUseBachelorMediaTechnologies
@@ -46,6 +60,9 @@
     \ifUseMasterDigitalMediaProduction
 		\LARGE{Master Thesis}
 \else
+    \ifUseMasterDigitalMediaManagement
+		\LARGE{Master Thesis}
+\else
 	\ifUseMasterDigitalHealthCare
 		\LARGE{Master Thesis}
     \else
@@ -57,16 +74,16 @@
   
 \vspace{1.3cm}
 \ifUseBachelorMediaTechnologies
-		\fontsize{11pt}{15pt}\selectfont Bachelor Course on Media Technology\\
-at St. Pölten University of Applied Sciences\\  
+		\fontsize{11pt}{15pt}\selectfont Bachelor Course on Media Technology at\\
+USTP - University of Applied Sciences St.~Pölten\\  
 \else
 	\ifUseBachelorSmartEngineering
-		\fontsize{11pt}{15pt}\selectfont Bachelor Course on Smart Engineering\\
-at St. Pölten University of Applied Sciences\\  
+		\fontsize{11pt}{15pt}\selectfont Bachelor Course on Smart Engineering at\\
+USTP - University of Applied Sciences St.~Pölten\\  
 \else
 	\ifUseBachelorCreativeComputing
-		\fontsize{11pt}{15pt}\selectfont Bachelor Course on Creative Computing\\
-at St. Pölten University of Applied Sciences\\  
+		\fontsize{11pt}{15pt}\selectfont Bachelor Course on Creative Computing at\\
+USTP - University of Applied Sciences St.~Pölten\\  
 \else
 	\ifUseMasterInteractiveTechnologies
 		\fontsize{11pt}{15pt}\selectfont For attainment of the academic degree of\\
@@ -74,11 +91,15 @@ at St. Pölten University of Applied Sciences\\
 \else
     \ifUseMasterDigitalDesign
 		\fontsize{11pt}{15pt}\selectfont For attainment of the academic degree of\\
-		\textbf{Dipl.-Ing. für technisch-wissenschaftliche Berufe}
+		\textbf{Master of Science (MSc)}
 \else
     \ifUseMasterDigitalMediaProduction
 		\fontsize{11pt}{15pt}\selectfont For attainment of the academic degree of\\
 		\textbf{Dipl.-Ing. für technisch-wissenschaftliche Berufe}
+\else
+    \ifUseMasterDigitalMediaManagement
+		\fontsize{11pt}{15pt}\selectfont For attainment of the academic degree of\\
+		\textbf{Master of Science (MSc)}
 \else
 	\ifUseMasterDigitalHealthCare
     	\fontsize{11pt}{15pt}\selectfont For attainment of the academic degree of\\
@@ -86,31 +107,36 @@ at St. Pölten University of Applied Sciences\\
     \else
         \LARGE{YOU HAVE TO CHOOSE THE PROGRAM TYPE IN THE SETTINGS!!!}
   	\fi
-\fi
-\fi
-\fi\fi\fi
-\fi
+\fi\fi\fi\fi\fi\fi\fi
 
 \vspace{4mm}
  
 \ifUseMasterInteractiveTechnologies
-	in the Masters Course Interactive Technologies at St. Pölten\\ 
-University of Applied Sciences, Masterclass \specialization
+	in the Masters Course Interactive Technologies at\\ 
+    USTP - University of Applied Sciences St.~Pölten,\\
+    Masterclass \specialization
 \else
     \ifUseMasterDigitalDesign
-	in the Masters Course Digital Design at St. Pölten\\ 
-University of Applied Sciences, Masterclass \specialization
+	in the Masters Course Digital Design at\\ 
+    USTP - University of Applied Sciences St.~Pölten,\\
+    Masterclass \specialization
 \else
     \ifUseMasterDigitalMediaProduction
-	in the Masters Course Digital Media Production at St. Pölten\\ 
-University of Applied Sciences, Masterclass \specialization
+	in the Masters Course Digital Media Production at\\ 
+    USTP - University of Applied Sciences St.~Pölten,\\
+    Masterclass \specialization
+\else
+    \ifUseMasterDigitalMediaManagement
+	in the Masters Course Digital Media Management at\\ 
+    USTP - University of Applied Sciences St.~Pölten,\\
+    Masterclass \specialization
 \else
 	\ifUseMasterDigitalHealthCare
-		in the Masters Course Digital Healthcare\\ 
-at St. Pölten University of Applied Sciences
+	in the Masters Course Digital Healthcare at\\ 
+    USTP - University of Applied Sciences St.~Pölten\\
     \else
   	\fi
-\fi\fi\fi
+\fi\fi\fi\fi
 
 
 

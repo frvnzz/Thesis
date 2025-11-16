@@ -3,6 +3,7 @@
 % ==========  Based on the LaTeX Thesis Template for the University of Applied Sciences St.Pölten by P. Lechner https://github.com/hrtlacek/ThesisTemplate-FH-StP        ============= 
 % ========== 
 % Updates:
+% 2025-10-24 updates declaration in German an English
 % 2025-02-21 updates caption for declaration, sets german and english abstract depending on the language chosen
 % 2025-01-10 updates declaration in German and English, changes documenttype to report instead of scrreport
 % 2024-04-30 changes header on Title page, updates citation
@@ -28,14 +29,14 @@
         oneside,
         11pt,
         numbers=noenddot
-    ]{report}%{scrreprt}%{book}
+    ]{scrreprt}%{scrreprt}%{book}
 \else
     \documentclass[
         a4paper,
         twoside,
         11pt,
         numbers=noenddot
-    ]{report}%{scrreprt}%{book}{report}
+    ]{scrreprt}%{scrreprt}%{book}{report}
 \fi
 
 % ============= Packages =============
@@ -46,6 +47,7 @@
 
 \usepackage{fancyhdr}
 \usepackage[T1]{fontenc}
+%\usepackage[T1]{scrreprt}
 
 % Document information
 \usepackage[
@@ -84,14 +86,15 @@
 
 \usepackage{csquotes}
 
-
 \usepackage{graphicx, subfigure}
+\usepackage{eso-pic}
 
 \usepackage{lmodern}
 \usepackage{color}
 \usepackage{transparent}
 
-\usepackage[style=apa, backend=biber]{biblatex}
+%\usepackage[style=apa, backend=biber]{biblatex}
+\usepackage[backend=biber, style=apa, sorting=nyt, maxcitenames=2, mincitenames=1, labeldateparts=true, uniquelist=false]{biblatex}
 %\usepackage[backend=biber, style=apa, citestyle=authoryear, sorting=nyt]{biblatex}
 %\usepackage[backend=biber, style=ieee, citestyle=numeric, sorting=nyt]{biblatex}
 %\usepackage[backend=biber, style=ieee, sorting=nyt]{biblatex}
@@ -105,6 +108,8 @@
 % ydnt = Sort by year (descending), name, title.
 % none = Do not sort at all. All entries are processed in citation order.
 % debug = Sort by entry key. This is intended for debugging only.
+
+%https://ctan.org/pkg/biblatex#:~:text=BibLaTeX%20is%20a%20complete%20reimplementation,new%20bibliography%20and%20citation%20styles.
 
 
 % Switch the language
@@ -370,7 +375,6 @@
 \fi
 
 % ============================================
-
 \include{Chapters/Appendix}
 
 

@@ -1,17 +1,30 @@
 
 % setup page dimensions for titlepage
-\newgeometry{left=2.4cm,right=2.4cm,bottom=2.5cm,top=2cm}
+\newgeometry{left=2.4cm,right=2.4cm,bottom=2.5cm,top=6cm}
 
 
 % first titlepage
 \pagestyle{empty}
 
-\begin{figure}[H]
-\vspace*{-2.5cm}
-\hspace*{2.5cm}
-\includegraphics[keepaspectratio, width=1.4\textwidth, right]{TemplateElements/fhLogo3.png}
-\end{figure}
+%\begin{figure}[H]
+%\vspace*{-2.5cm}
+%\hspace*{2.5cm}
+%\includegraphics[keepaspectratio, width=1.4\textwidth, right]{TemplateElements/fhLogo3.png}
+%\end{figure}
 
+\AddToShipoutPicture*{%
+  \put(0,0){%
+    \parbox[b][\paperheight]{\paperwidth}{%
+      \vfill
+      \centering
+      \includegraphics[width=\paperwidth,height=\paperheight]{TemplateElements/DMDT.png}%
+      \vfill
+    }%
+  }%
+}
+
+\thispagestyle{empty} % optional: Kopf-/Fußzeilen entfernen
+\noindent
 
 \begin{center}
 
@@ -24,7 +37,7 @@
 \LARGE{{\color{FH2}{\fontsize{16}{24} \selectfont \subTitle\\}}}
 \end{minipage}
 
-\vspace{1cm}
+%\vspace{1cm}
 
 
 \ifUseBachelorMediaTechnologies
@@ -45,6 +58,9 @@
     \ifUseMasterDigitalMediaProduction
 		\LARGE{Masterarbeit}
 \else
+    \ifUseMasterDigitalMediaManagement
+		\LARGE{Masterarbeit}
+\else
 	\ifUseMasterDigitalHealthCare
 		\LARGE{Masterarbeit}
     \else
@@ -52,20 +68,20 @@
   	\fi
 \fi
 \fi
-\fi\fi\fi\fi
+\fi\fi\fi\fi\fi
   
 \vspace{1.3cm}
 \ifUseBachelorMediaTechnologies
 		\fontsize{11pt}{15pt}\selectfont Bachelor-Studiengang Medientechnik\\
-Fachhochschule St. Pölten\\  
+USTP - University of Applied Sciences St.~Pölten\\  
 \else
 	\ifUseBachelorSmartEngineering
     	\fontsize{11pt}{15pt}\selectfont Bachelor-Studiengang Smart Engineering\\
-Fachhochschule St. Pölten\\ 
+USTP - University of Applied Sciences St.~Pölten\\ 
 \else
     \ifUseBachelorCreativeComputing
     	\fontsize{11pt}{15pt}\selectfont Bachelor-Studiengang Creative Computing\\
-Fachhochschule St. Pölten\\ 
+USTP - University of Applied Sciences St.~Pölten\\ 
 \else
 	\ifUseMasterInteractiveTechnologies
 		\fontsize{11pt}{15pt}\selectfont Ausgeführt zum Zweck der Erlangung des akademischen Grades\\
@@ -73,39 +89,51 @@ Fachhochschule St. Pölten\\
 \else
 	\ifUseMasterDigitalDesign
 		\fontsize{11pt}{15pt}\selectfont Ausgeführt zum Zweck der Erlangung des akademischen Grades\\
-		\textbf{Dipl.-Ing. für technisch-wissenschaftliche Berufe}	
+		\textbf{Master of Science (MSc)}	
 \else
     \ifUseMasterDigitalMediaProduction
 		\fontsize{11pt}{15pt}\selectfont Ausgeführt zum Zweck der Erlangung des akademischen Grades\\
 		\textbf{Dipl.-Ing. für technisch-wissenschaftliche Berufe}	
+\else
+    \ifUseMasterDigitalMediaManagement
+		\fontsize{11pt}{15pt}\selectfont Ausgeführt zum Zweck der Erlangung des akademischen Grades\\
+		\textbf{Master of Science (MSc)}	
 \else
 	\ifUseMasterDigitalHealthCare
     	\fontsize{11pt}{15pt}\selectfont Ausgeführt zum Zweck der Erlangung des akademischen Grades\\
 		\textbf{Master of Science in Engineering (MSc)}
     \else
         \LARGE{YOU HAVE TO CHOOSE THE PROGRAM TYPE IN THE SETTINGS!!!}
-\fi\fi\fi\fi\fi\fi\fi
+\fi\fi\fi\fi\fi\fi\fi\fi
 
 \vspace{4mm}
  
 \ifUseMasterInteractiveTechnologies
 	am Masterstudiengang Interactive Technologies an der\\ 
-Fachhochschule St. Pölten, Masterklasse \specialization
+USTP - University of Applied Sciences St.~Pölten,\\
+Masterklasse \specialization
 \else
     \ifUseMasterDigitalDesign
 	am Masterstudiengang Digital Design an der\\ 
-Fachhochschule St. Pölten, Masterklasse \specialization
+USTP - University of Applied Sciences St.~Pölten,\\ 
+Masterklasse \specialization
 \else
     \ifUseMasterDigitalMediaProduction
 	am Masterstudiengang Digital Media Production an der\\ 
-Fachhochschule St. Pölten, Masterklasse \specialization
+USTP - University of Applied Sciences St.~Pölten,\\
+Masterklasse \specialization
+\else
+    \ifUseMasterDigitalMediaManagement
+	am Masterstudiengang Digital Media Management an der\\ 
+USTP - University of Applied Sciences St.~Pölten,\\
+Masterklasse \specialization
 \else
 	\ifUseMasterDigitalHealthCare
-		am Masterstudiengang Digital Healthcare\\ 
-an der Fachhochschule St. Pölten
+		am Masterstudiengang Digital Healthcare an der\\ 
+        USTP - University of Applied Sciences St.~Pölten
     \else
         
-\fi\fi\fi\fi
+\fi\fi\fi\fi\fi
 
 \vspace{1cm}
 
