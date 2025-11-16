@@ -1,0 +1,14 @@
+#TODO: Update the placeholders with actual information
+
+cff-version: 1.2.0
+message: "If you use this thesis or reference this work, please cite it as below."
+authors:
+  - family-names: "Huber"
+    given-names: "Franz-Aurel"
+title: "<Title>"
+type: thesis
+thesis-type: "Bachelor's thesis"
+institution:
+  name: "University of Applied Sciences St. Pölten"
+date-released: 2026-XX-XX
+url: "https://github.com/frvnzz/Thesis"
