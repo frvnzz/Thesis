@@ -17,19 +17,19 @@ Use section and subsection commands to organize your document. \LaTeX{} handles 
 You can make lists with automatic numbering \dots
 
 \begin{enumerate}
-\item Like this,
-\item and like this.
+  \item Like this,
+  \item and like this.
 \end{enumerate}
 \dots or bullet points \dots
 \begin{itemize}
-\item Like this,
-\item and like this.
+  \item Like this,
+  \item and like this.
 \end{itemize}
 \dots or with words and descriptions \dots
 \begin{description}
-\item[Word] Definition
-\item[Concept] Explanation
-\item[Idea] Text
+  \item[Word] Definition
+  \item[Concept] Explanation
+  \item[Idea] Text
 \end{description}
 
 \section{Section}
@@ -38,10 +38,10 @@ You have to write text between each headline.
 
 \section{Citation}
 
-This part describes the three types of citations which are possible. Therefore, two different methods are possible the 
+This part describes the three types of citations which are possible. Therefore, two different methods are possible the
 \begin{itemize}
-    \item ``autocite'' version \autocite{stoiber_visualization_2023}
-    \item ``textcite'' version \textcite{tjoa_airman_2022}
+  \item ``autocite'' version \autocite{stoiber_visualization_2023}
+  \item ``textcite'' version \textcite{tjoa_airman_2022}
 \end{itemize}
 
 
@@ -50,13 +50,13 @@ This part describes the three types of citations which are possible. Therefore, 
 The maximum for a direct citation is a ${1/2}$ page.
 
 \begin{quotation}
-	Overview first, zoom and filter, then details-on-demand
-	\autocite{shneiderman_eyes_1996}
-    \end{quotation}
+  Overview first, zoom and filter, then details-on-demand
+  \autocite{shneiderman_eyes_1996}
+\end{quotation}
 
 \section{Floating Text Citation}
 
-\textcite{shneiderman_eyes_1996} defined the Visual Information Seeking Mantra as ``Overview first, zoom and filter, then details-on-demand''. 
+\textcite{shneiderman_eyes_1996} defined the Visual Information Seeking Mantra as ``Overview first, zoom and filter, then details-on-demand''.
 \section{Indirect Citation}
 
 Some text which summarizes a paper or a book chapter. This could take several lines.
@@ -78,16 +78,16 @@ $$\int{a,b}$$
 
 
 \begin{figure}[h]
-    \centering
-    \subfigure[Figure A]{
-    	\label{fig:a}
-        \includegraphics[width=60mm]{Figures/Example}
-     }
-	\subfigure[Figure B]{
-    	\label{fig:b}
-        \includegraphics[width=60mm]{Figures/Example}
-     }
-    \caption{Wearables worn for experiments 1, 2, and 3.}\label{fig:figure2}
+  \centering
+  \subfigure[Figure A]{
+    \label{fig:a}
+    \includegraphics[width=60mm]{Figures/Example}
+  }
+  \subfigure[Figure B]{
+    \label{fig:b}
+    \includegraphics[width=60mm]{Figures/Example}
+  }
+  \caption{Wearables worn for experiments 1, 2, and 3.}\label{fig:figure2}
 \end{figure}
 
 Refer to a figure in the following forms:\\
@@ -116,13 +116,13 @@ Now lets take a look at Listing~\ref{lst:test}.
   \label{my-label}
   \begin{tabular}{llr}
     \hline
-    \multicolumn{2}{c}{Item} &            \\ \cline{1-2}
-    Animal     & Description & Price (\$) \\ \hline
-    Gnat       & per gram    & 13.65      \\
-               & each        & 0.01       \\
-    Gnu        & stuffed     & 92.50      \\
-    Emu        & stuffed     & 33.33      \\
-    Armadillo  & frozen      & 8.99       \\ \hline
+    \multicolumn{2}{c}{Item} &                          \\ \cline{1-2}
+    Animal                   & Description & Price (\$) \\ \hline
+    Gnat                     & per gram    & 13.65      \\
+                             & each        & 0.01       \\
+    Gnu                      & stuffed     & 92.50      \\
+    Emu                      & stuffed     & 33.33      \\
+    Armadillo                & frozen      & 8.99       \\ \hline
   \end{tabular}
 \end{table}
 
@@ -135,14 +135,12 @@ For the fast generation of tables from Excel use \url{http://www.heise.de/downlo
 $$S_n = \frac{X_1 + X_2 + \cdots + X_n}{n}$$
 
 This was a equation without a label.
-      
+
 \begin{equation}
-S_n = \frac{1}{n}\sum_{i}^{n} X_i
-\label{eq:test}
+  S_n = \frac{1}{n}\sum_{i}^{n} X_i
+  \label{eq:test}
 \end{equation}
 
-This is the reference to equation~\ref{eq:test}.      
+This is the reference to equation~\ref{eq:test}.
 
 denote their mean. Then as $n$ approaches infinity, the random variables $\sqrt{n}(S_n - \mu)$ converge in distribution to a normal $\mathcal{N}(0, \sigma^2)$.
-
-
