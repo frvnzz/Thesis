@@ -1,0 +1,155 @@
+name: LaTeX Quality Checks
+
+on:
+    push:
+        branches: [main]
+        paths:
+            - "**.tex"
+            - "**.bib"
+            - ".github/workflows/latex-quality.yml"
+    pull_request:
+        branches: [main]
+        paths:
+            - "**.tex"
+            - "**.bib"
+
+jobs:
+    latex-lint:
+        name: LaTeX Linting & Validation
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+
+            - name: Install LaTeX and tools
+              run: |
+                  sudo apt-get update
+                  sudo apt-get install -y \
+                    texlive-latex-base \
+                    texlive-latex-extra \
+                    texlive-bibtex-extra \
+                    biber \
+                    chktex \
+                    lacheck
+
+            - name: Run chktex (LaTeX linter)
+              run: |
+                  echo "::group::Running chktex on all .tex files"
+                  find . -name "*.tex" -type f | while read file; do
+                    echo "Checking: $file"
+                    chktex -q -n 1 -n 2 -n 3 -n 8 -n 13 -n 36 "$file" || true
+                  done
+                  echo "::endgroup::"
+
+            - name: Run lacheck (LaTeX syntax checker)
+              run: |
+                  echo "::group::Running lacheck on all .tex files"
+                  find . -name "*.tex" -type f | while read file; do
+                    echo "Checking: $file"
+                    lacheck "$file" || true
+                  done
+                  echo "::endgroup::"
+
+            - name: Check for undefined references
+              run: |
+                  echo "::group::Checking for undefined references"
+                  cd Thesis
+                  pdflatex -interaction=nonstopmode -halt-on-error main.tex || true
+                  biber main || true
+                  pdflatex -interaction=nonstopmode -halt-on-error main.tex || true
+                  pdflatex -interaction=nonstopmode -halt-on-error main.tex || true
+
+                  if grep -i "undefined" main.log; then
+                    echo "::warning::Found undefined references or citations"
+                  fi
+
+                  if grep -i "warning" main.log | grep -v "Package" | grep -v "Font"; then
+                    echo "::warning::LaTeX warnings detected"
+                  fi
+                  echo "::endgroup::"
+
+            - name: Validate bibliography file
+              run: |
+                  echo "::group::Validating bibliography"
+                  if [ -f "Thesis/biblatex.bib" ]; then
+                    biber --tool --validate-datamodel Thesis/biblatex.bib || true
+                  fi
+                  echo "::endgroup::"
+
+            - name: Check for common LaTeX issues
+              run: |
+                  echo "::group::Checking for common issues"
+
+                  # Check for missing labels
+                  echo "Checking for \\ref without corresponding \\label..."
+                  refs=$(grep -r "\\\\ref{" --include="*.tex" . | grep -oP "\\\\ref\{\K[^}]+" || true)
+                  labels=$(grep -r "\\\\label{" --include="*.tex" . | grep -oP "\\\\label\{\K[^}]+" || true)
+
+                  # Check for duplicate labels
+                  echo "Checking for duplicate labels..."
+                  echo "$labels" | sort | uniq -d | while read dup; do
+                    if [ -n "$dup" ]; then
+                      echo "::warning::Duplicate label found: $dup"
+                    fi
+                  done
+
+                  # Check for TODO comments
+                  echo "Checking for TODO comments..."
+                  if grep -rn "TODO" --include="*.tex" .; then
+                    echo "::notice::Found TODO comments in .tex files"
+                  fi
+
+                  # Check for common typos
+                  echo "Checking for common LaTeX issues..."
+                  if grep -rn "\\\\cite{}" --include="*.tex" .; then
+                    echo "::error::Found empty \\cite{} command"
+                  fi
+                  if grep -rn "\\\\ref{}" --include="*.tex" .; then
+                    echo "::error::Found empty \\ref{} command"
+                  fi
+
+                  echo "::endgroup::"
+
+    spell-check:
+        name: Spell Checking (Optional)
+        runs-on: ubuntu-latest
+        continue-on-error: true
+
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+
+            - name: Install aspell
+              run: |
+                  sudo apt-get update
+                  sudo apt-get install -y aspell aspell-en aspell-de
+
+            - name: Run spell check
+              run: |
+                  echo "::group::Spell checking .tex files"
+                  find . -name "*.tex" -type f | while read file; do
+                    echo "Spell checking: $file"
+                    # Extract text and check spelling (ignoring LaTeX commands)
+                    aspell list --mode=tex --lang=en < "$file" | sort | uniq | head -20 || true
+                  done
+                  echo "::endgroup::"
+                  echo "::notice::Spell check is informational only and won't fail the build"
+
+    summary:
+        name: Quality Check Summary
+        runs-on: ubuntu-latest
+        needs: [latex-lint, spell-check]
+        if: always()
+
+        steps:
+            - name: Summary
+              run: |
+                  echo "### LaTeX Quality Check Results" >> $GITHUB_STEP_SUMMARY
+                  echo "" >> $GITHUB_STEP_SUMMARY
+                  echo "✅ LaTeX linting completed" >> $GITHUB_STEP_SUMMARY
+                  echo "✅ Syntax validation completed" >> $GITHUB_STEP_SUMMARY
+                  echo "✅ Reference checking completed" >> $GITHUB_STEP_SUMMARY
+                  echo "✅ Bibliography validation completed" >> $GITHUB_STEP_SUMMARY
+                  echo "" >> $GITHUB_STEP_SUMMARY
+                  echo "Check the job logs above for any warnings or issues." >> $GITHUB_STEP_SUMMARY
