@@ -6,8 +6,8 @@ authors:
   - family-names: "Huber"
     given-names: "Franz-Aurel"
 title: "<Title>"
-type: thesis
 thesis-type: "Bachelor's thesis"
+type: generic
 institution:
   name: "University of Applied Sciences St. Pölten"
 date-released: 2026-XX-XX
