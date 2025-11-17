@@ -181,17 +181,18 @@ jobs:
           config: ".cspell.json"
           incremental_files_only: false
           inline: warning
-          strict: false
+          strict: true
         continue-on-error: true
 
       - name: Save spell check results
         if: always()
         run: |
           mkdir -p reports
-          if [ "${{ steps.cspell.outcome }}" = "failure" ]; then
-            echo "SPELL_CHECK_FAILED" > reports/spellcheck.log
-          else
+          # Check the conclusion which reflects the actual result including continue-on-error
+          if [ "${{ steps.cspell.conclusion }}" = "success" ]; then
             echo "SPELL_CHECK_PASSED" > reports/spellcheck.log
+          else
+            echo "SPELL_CHECK_FAILED" > reports/spellcheck.log
           fi
 
       - name: Upload spell check reports
