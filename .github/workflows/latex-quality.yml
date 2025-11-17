@@ -187,12 +187,12 @@ jobs:
         if: always()
         run: |
           mkdir -p reports
-          # The cspell-action sets outputs.issues when errors are found
-          if [ "${{ steps.cspell.outputs.issues }}" = "0" ] || [ -z "${{ steps.cspell.outputs.issues }}" ]; then
-            echo "SPELL_CHECK_PASSED" > reports/spellcheck.log
-          else
+          # Check if cspell step failed (meaning issues were found)
+          # When strict=true and issues are found, the action fails
+          if [ "${{ steps.cspell.outcome }}" = "failure" ]; then
             echo "SPELL_CHECK_FAILED" > reports/spellcheck.log
-            echo "Issues found: ${{ steps.cspell.outputs.issues }}" >> reports/spellcheck.log
+          else
+            echo "SPELL_CHECK_PASSED" > reports/spellcheck.log
           fi
 
       - name: Upload spell check reports
