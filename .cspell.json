@@ -1,83 +1,84 @@
 {
-  "version": "0.2",
-  "language": "en,de",
-  "languageSettings": [
-    {
-      "languageId": "latex",
-      "locale": "en,de"
-    }
-  ],
-  "import": [
-    "@cspell/dict-de-de/cspell-ext.json",
-    "@cspell/dict-de-at/cspell-ext.json",
-    "@cspell/dict-lorem-ipsum/cspell-ext.json"
-  ],
-  "ignorePaths": [
-    "*.aux",
-    "*.log",
-    "*.out",
-    "*.toc",
-    "*.lof",
-    "*.lot",
-    "*.fls",
-    "*.fdb_latexmk",
-    "*.bbl",
-    "*.bcf",
-    "*.blg",
-    "*.run.xml",
-    "*.synctex.gz",
-    "*.bib",
-    ".git",
-    "node_modules",
-    "*.pdf"
-  ],
-  "ignoreRegExpList": [
-    "%.*",
-    "\\\\[a-zA-Z@]+(?:\\[[^\\]]*\\])?(?:\\{[^}]*\\})*",
-    "\\\\[a-zA-Z@]+",
-    "\\{[^}]*\\}",
-    "\\$[^$]+\\$",
-    "\\$\\$[^$]+\\$\\$",
-    "https?://[^\\s]+",
-    "\\\\cite[a-z]*\\{[^}]+\\}",
-    "\\\\ref\\{[^}]+\\}",
-    "\\\\label\\{[^}]+\\}",
-    "\\\\documentclass(?:\\[[^\\]]*\\])?\\{[^}]*\\}",
-    "\\\\usepackage(?:\\[[^\\]]*\\])?\\{[^}]*\\}",
-    "\\\\begin\\{[^}]+\\}",
-    "\\\\end\\{[^}]+\\}",
-    "\\\\[a-zA-Z]*section(?:\\*)?(?:\\[[^\\]]*\\])?\\{[^}]*\\}",
-    "\\\\chapter(?:\\*)?(?:\\[[^\\]]*\\])?\\{[^}]*\\}",
-    "\\\\part(?:\\*)?(?:\\[[^\\]]*\\])?\\{[^}]*\\}",
-    "\\\\include\\{[^}]+\\}",
-    "\\\\input\\{[^}]+\\}",
-    "scrreprt|scrbook|scrartcl",
-    "(?:on|off)eside",
-    "\\b[a-z]+(?:style|color|width|height|sep)\\b",
-    "\\b(?:nyt|nyvt|anyt|anyvt|ydnt|mult|alph|Alph)\\b"
-  ],
-  "words": [
-    "biblatex",
-    "biber",
-    "chktex",
-    "fhstp",
-    "lacheck",
-    "texlive",
-    "pdflatex",
-    "USTP"
-  ],
-  "dictionaries": [
-    "latex",
-    "en-gb",
-    "en-us",
-    "de-de",
-    "de-at",
-    "lorem-ipsum",
-    "companies",
-    "softwareTerms",
-    "node",
-    "npm"
-  ],
-  "allowCompoundWords": true,
-  "caseSensitive": false
+    "version": "0.2",
+    "language": "en,de",
+    "languageSettings": [
+        {
+            "languageId": "latex",
+            "locale": "en,de",
+            "caseSensitive": true
+        }
+    ],
+    "import": [
+        "@cspell/dict-de-de/cspell-ext.json",
+        "@cspell/dict-de-at/cspell-ext.json",
+        "@cspell/dict-lorem-ipsum/cspell-ext.json"
+    ],
+    "ignorePaths": [
+        "*.aux",
+        "*.log",
+        "*.out",
+        "*.toc",
+        "*.lof",
+        "*.lot",
+        "*.fls",
+        "*.fdb_latexmk",
+        "*.bbl",
+        "*.bcf",
+        "*.blg",
+        "*.run.xml",
+        "*.synctex.gz",
+        "*.bib",
+        ".git",
+        "node_modules",
+        "*.pdf"
+    ],
+    "ignoreRegExpList": [
+        "%.*",
+        "\\\\[a-zA-Z@]+(?:\\[[^\\]]*\\])?(?:\\{[^}]*\\})*",
+        "\\\\[a-zA-Z@]+",
+        "\\{[^}]*\\}",
+        "\\$[^$]+\\$",
+        "\\$\\$[^$]+\\$\\$",
+        "https?://[^\\s]+",
+        "\\\\cite[a-z]*\\{[^}]+\\}",
+        "\\\\ref\\{[^}]+\\}",
+        "\\\\label\\{[^}]+\\}",
+        "\\\\documentclass(?:\\[[^\\]]*\\])?\\{[^}]*\\}",
+        "\\\\usepackage(?:\\[[^\\]]*\\])?\\{[^}]*\\}",
+        "\\\\begin\\{[^}]+\\}",
+        "\\\\end\\{[^}]+\\}",
+        "\\\\[a-zA-Z]*section(?:\\*)?(?:\\[[^\\]]*\\])?\\{[^}]*\\}",
+        "\\\\chapter(?:\\*)?(?:\\[[^\\]]*\\])?\\{[^}]*\\}",
+        "\\\\part(?:\\*)?(?:\\[[^\\]]*\\])?\\{[^}]*\\}",
+        "\\\\include\\{[^}]+\\}",
+        "\\\\input\\{[^}]+\\}",
+        "scrreprt|scrbook|scrartcl",
+        "(?:on|off)eside",
+        "\\b[a-z]+(?:style|color|width|height|sep)\\b",
+        "\\b(?:nyt|nyvt|anyt|anyvt|ydnt|mult|alph|Alph)\\b"
+    ],
+    "words": [
+        "biblatex",
+        "biber",
+        "chktex",
+        "fhstp",
+        "lacheck",
+        "texlive",
+        "pdflatex",
+        "USTP"
+    ],
+    "dictionaries": [
+        "latex",
+        "en-gb",
+        "en-us",
+        "de-de",
+        "de-at",
+        "lorem-ipsum",
+        "companies",
+        "softwareTerms",
+        "node",
+        "npm"
+    ],
+    "allowCompoundWords": true,
+    "caseSensitive": false
 }
