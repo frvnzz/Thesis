@@ -171,8 +171,7 @@ jobs:
 
       - name: Install German dictionaries for cSpell
         run: |
-          npm install -g @cspell/dict-de-de
-          npm install -g @cspell/dict-de-at
+          npm install @cspell/dict-de-de @cspell/dict-de-at
 
       - name: Run cSpell
         id: cspell
@@ -274,7 +273,7 @@ jobs:
             if [ "$spell_status" = "SPELL_CHECK_PASSED" ]; then
               echo "✅ No spelling issues found" >> $GITHUB_STEP_SUMMARY
             else
-              echo "⚠️ Spelling issues detected. Check the annotations above for details." >> $GITHUB_STEP_SUMMARY
+              echo "⚠️ Spelling issues detected. Check the annotations below for details." >> $GITHUB_STEP_SUMMARY
             fi
           else
             echo "⚠️ Spell check results unavailable" >> $GITHUB_STEP_SUMMARY
