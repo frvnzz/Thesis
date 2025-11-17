@@ -184,7 +184,11 @@ jobs:
         if: always()
         run: |
           mkdir -p reports
-          echo "Spell check completed. Check job logs for details." > reports/spellcheck.log
+          if [ "${{ steps.cspell.outcome }}" = "failure" ]; then
+            echo "SPELL_CHECK_FAILED" > reports/spellcheck.log
+          else
+            echo "SPELL_CHECK_PASSED" > reports/spellcheck.log
+          fi
 
       - name: Upload spell check reports
         uses: actions/upload-artifact@v4
@@ -260,11 +264,15 @@ jobs:
 
           # Spell Check Results
           echo "## 📝 Spell Check" >> $GITHUB_STEP_SUMMARY
-          spell_check_status="${{ needs.spell-check.result }}"
-          if [ "$spell_check_status" = "success" ]; then
-            echo "✅ No spelling issues found" >> $GITHUB_STEP_SUMMARY
+          if [ -f reports/spellcheck.log ]; then
+            spell_status=$(cat reports/spellcheck.log)
+            if [ "$spell_status" = "SPELL_CHECK_PASSED" ]; then
+              echo "✅ No spelling issues found" >> $GITHUB_STEP_SUMMARY
+            else
+              echo "⚠️ Spelling issues detected. Check the annotations above for details." >> $GITHUB_STEP_SUMMARY
+            fi
           else
-            echo "⚠️ Spelling issues detected. Check the annotations above for details." >> $GITHUB_STEP_SUMMARY
+            echo "⚠️ Spell check results unavailable" >> $GITHUB_STEP_SUMMARY
           fi
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "💡 *Tip: Add technical terms to \`.cspell.json\` words array*" >> $GITHUB_STEP_SUMMARY

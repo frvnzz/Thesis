@@ -1,10 +1,10 @@
 {
   "version": "0.2",
-  "language": "en",
+  "language": "en,de",
   "languageSettings": [
     {
       "languageId": "latex",
-      "locale": "en"
+      "locale": "en,de"
     }
   ],
   "ignorePaths": [
@@ -49,6 +49,8 @@
     "latex",
     "en-gb",
     "en-us",
+    "de-de",
+    "de-at",
     "companies",
     "softwareTerms",
     "node",
