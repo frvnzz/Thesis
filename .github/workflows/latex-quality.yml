@@ -157,29 +157,28 @@ jobs:
           retention-days: 30
 
   spell-check:
-    name: Spell Checking (Optional)
+    name: Spell Checking
     runs-on: ubuntu-latest
-    continue-on-error: true
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install aspell
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y aspell aspell-en aspell-de
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
 
-      - name: Run spell check
-        run: |
-          echo "::group::Spell checking .tex files"
-          find . -name "*.tex" -type f | while read file; do
-            echo "Spell checking: $file"
-            # Extract text and check spelling (ignoring LaTeX commands)
-            aspell list --mode=tex --lang=en < "$file" | sort | uniq | head -20 || true
-          done
-          echo "::endgroup::"
-          echo "::notice::Spell check is informational only and won't fail the build"
+      - name: Run cSpell
+        uses: streetsidesoftware/cspell-action@v6
+        with:
+          files: |
+            **/*.tex
+            **/*.bib
+          config: ".cspell.json"
+          incremental_files_only: false
+          inline: true
+          strict: false
 
   summary:
     name: Quality Check Summary
@@ -236,6 +235,14 @@ jobs:
           else
             echo "✅ No common issues detected" >> $GITHUB_STEP_SUMMARY
           fi
+          echo "" >> $GITHUB_STEP_SUMMARY
+
+          # Spell Check Results
+          echo "## 📝 Spell Check" >> $GITHUB_STEP_SUMMARY
+          echo "Spell checking is performed using cSpell with English dictionaries." >> $GITHUB_STEP_SUMMARY
+          echo "Check the **spell-check** job logs and file annotations for details." >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "💡 *Tip: Add technical terms to \`.cspell.json\` words array*" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
 
           echo "---" >> $GITHUB_STEP_SUMMARY

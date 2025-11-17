@@ -1,0 +1,59 @@
+{
+  "version": "0.2",
+  "language": "en",
+  "languageSettings": [
+    {
+      "languageId": "latex",
+      "locale": "en"
+    }
+  ],
+  "ignorePaths": [
+    "*.aux",
+    "*.log",
+    "*.out",
+    "*.toc",
+    "*.lof",
+    "*.lot",
+    "*.fls",
+    "*.fdb_latexmk",
+    "*.bbl",
+    "*.bcf",
+    "*.blg",
+    "*.run.xml",
+    "*.synctex.gz",
+    ".git",
+    "node_modules",
+    "*.pdf"
+  ],
+  "ignoreRegExpList": [
+    "\\\\[a-zA-Z]+\\{[^}]*\\}",
+    "\\\\[a-zA-Z]+",
+    "\\$[^$]+\\$",
+    "\\$\\$[^$]+\\$\\$",
+    "https?://[^\\s]+",
+    "\\\\cite\\{[^}]+\\}",
+    "\\\\ref\\{[^}]+\\}",
+    "\\\\label\\{[^}]+\\}"
+  ],
+  "words": [
+    "biblatex",
+    "biber",
+    "chktex",
+    "fhstp",
+    "lacheck",
+    "texlive",
+    "pdflatex"
+  ],
+  "dictionaries": [
+    "latex",
+    "en-gb",
+    "en-us",
+    "companies",
+    "softwareTerms",
+    "node",
+    "npm"
+  ],
+  "import": [],
+  "allowCompoundWords": true,
+  "caseSensitive": false
+}
