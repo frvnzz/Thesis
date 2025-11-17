@@ -1,67 +1,67 @@
 name: LaTeX Quality Checks
 
 on:
-    push:
-        branches: [main]
-        paths:
-            - "**.tex"
-            - "**.bib"
-            - ".github/workflows/latex-quality.yml"
-    pull_request:
-        branches: [main]
-        paths:
-            - "**.tex"
-            - "**.bib"
+  push:
+    branches: [main]
+    paths:
+      - "**.tex"
+      - "**.bib"
+      - ".github/workflows/latex-quality.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "**.tex"
+      - "**.bib"
 
 jobs:
-    latex-lint:
-        name: LaTeX Linting & Validation
-        runs-on: ubuntu-latest
+  latex-lint:
+    name: LaTeX Linting & Validation
+    runs-on: ubuntu-latest
 
-        steps:
-            - name: Checkout repository
-              uses: actions/checkout@v4
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-            - name: Install LaTeX and tools
-              run: |
-                  sudo apt-get update
-                  sudo apt-get install -y \
-                    texlive-latex-base \
-                    texlive-latex-extra \
-                    texlive-bibtex-extra \
-                    biber \
-                    chktex \
-                    lacheck
+      - name: Install LaTeX and tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            texlive-latex-base \
+            texlive-latex-extra \
+            texlive-bibtex-extra \
+            biber \
+            chktex \
+            lacheck
 
-            - name: Run chktex (LaTeX linter)
-              run: |
-                  echo "::group::Running chktex on all .tex files"
-                  mkdir -p reports
-                  find . -name "*.tex" -type f | while read file; do
-                    echo "Checking: $file"
-                    chktex -q -n 1 -n 2 -n 3 -n 8 -n 13 -n 36 "$file" >> reports/chktex.log 2>&1 || true
-                  done
-                  
-                  # Display results with annotations
-                  if [ -f reports/chktex.log ] && [ -s reports/chktex.log ]; then
-                    while IFS= read -r line; do
-                      if [[ $line =~ ^(.+):([0-9]+):([0-9]+):([0-9]+):(.+)$ ]]; then
-                        file="${BASH_REMATCH[1]}"
-                        line_num="${BASH_REMATCH[2]}"
-                        msg="${BASH_REMATCH[5]}"
-                        echo "::warning file=${file},line=${line_num}::chktex: ${msg}"
-                      fi
-                      echo "$line"
-                    done < reports/chktex.log
-                  fi
-                  echo "::endgroup::"
+      - name: Run chktex (LaTeX linter)
+        run: |
+          echo "::group::Running chktex on all .tex files"
+          mkdir -p reports
+          find . -name "*.tex" -type f | while read file; do
+            echo "Checking: $file"
+            chktex -q -n 1 -n 2 -n 3 -n 8 -n 13 -n 36 "$file" >> reports/chktex.log 2>&1 || true
+          done
+
+          # Display results with annotations
+          if [ -f reports/chktex.log ] && [ -s reports/chktex.log ]; then
+            while IFS= read -r line; do
+              if [[ $line =~ ^(.+):([0-9]+):([0-9]+):([0-9]+):(.+)$ ]]; then
+                file="${BASH_REMATCH[1]}"
+                line_num="${BASH_REMATCH[2]}"
+                msg="${BASH_REMATCH[5]}"
+                echo "::warning file=${file},line=${line_num}::chktex: ${msg}"
+              fi
+              echo "$line"
+            done < reports/chktex.log
+          fi
+          echo "::endgroup::"
 
             - name: Run lacheck (LaTeX syntax checker)
               run: |
                   echo "::group::Running lacheck on all .tex files"
                   find . -name "*.tex" -type f | while read file; do
                     echo "Checking: $file"
-                    lacheck "$file" >> reports/lacheck.log 2>&1 || true
+                    lacheck "$file" 2>&1 | grep -v "Could not open" >> reports/lacheck.log || true
                   done
                   
                   # Display results with annotations
@@ -100,143 +100,143 @@ jobs:
               run: |
                   echo "::group::Validating bibliography"
                   if [ -f "Thesis/biblatex.bib" ]; then
-                    biber --tool --validate-datamodel Thesis/biblatex.bib || true
-                  fi
-                  echo "::endgroup::"
+            biber --tool --validate-datamodel Thesis/biblatex.bib || true
+          fi
+          echo "::endgroup::"
 
-            - name: Check for common LaTeX issues
-              run: |
-                  echo "::group::Checking for common issues"
-                  
-                  echo "# Common Issues Found" > reports/common-issues.log
+      - name: Check for common LaTeX issues
+        run: |
+          echo "::group::Checking for common issues"
 
-                  # Check for missing labels
-                  echo "Checking for \\ref without corresponding \\label..."
-                  refs=$(grep -r "\\\\ref{" --include="*.tex" . | grep -oP "\\\\ref\{\K[^}]+" || true)
-                  labels=$(grep -r "\\\\label{" --include="*.tex" . | grep -oP "\\\\label\{\K[^}]+" || true)
+          echo "# Common Issues Found" > reports/common-issues.log
 
-                  # Check for duplicate labels
-                  echo "Checking for duplicate labels..."
-                  echo "$labels" | sort | uniq -d | while read dup; do
-                    if [ -n "$dup" ]; then
-                      echo "::warning::Duplicate label found: $dup"
-                      echo "- ⚠️ Duplicate label: \`$dup\`" >> reports/common-issues.log
-                    fi
-                  done
+          # Check for missing labels
+          echo "Checking for \\ref without corresponding \\label..."
+          refs=$(grep -r "\\\\ref{" --include="*.tex" . | grep -oP "\\\\ref\{\K[^}]+" || true)
+          labels=$(grep -r "\\\\label{" --include="*.tex" . | grep -oP "\\\\label\{\K[^}]+" || true)
 
-                  # Check for TODO comments
-                  echo "Checking for TODO comments..."
-                  if grep -rn "TODO" --include="*.tex" . > /tmp/todos.txt 2>&1; then
-                    echo "::notice::Found TODO comments in .tex files"
-                    echo "" >> reports/common-issues.log
-                    echo "### 📝 TODO Comments" >> reports/common-issues.log
-                    echo '```' >> reports/common-issues.log
-                    head -20 /tmp/todos.txt >> reports/common-issues.log
-                    echo '```' >> reports/common-issues.log
-                  fi
+          # Check for duplicate labels
+          echo "Checking for duplicate labels..."
+          echo "$labels" | sort | uniq -d | while read dup; do
+            if [ -n "$dup" ]; then
+              echo "::warning::Duplicate label found: $dup"
+              echo "- ⚠️ Duplicate label: \`$dup\`" >> reports/common-issues.log
+            fi
+          done
 
-                  # Check for common typos
-                  echo "Checking for common LaTeX issues..."
-                  if grep -rn "\\\\cite{}" --include="*.tex" .; then
-                    echo "::error::Found empty \\cite{} command"
-                    echo "- 🔴 Found empty \`\\cite{}\` command" >> reports/common-issues.log
-                  fi
-                  if grep -rn "\\\\ref{}" --include="*.tex" .; then
-                    echo "::error::Found empty \\ref{} command"
-                    echo "- 🔴 Found empty \`\\ref{}\` command" >> reports/common-issues.log
-                  fi
+          # Check for TODO comments
+          echo "Checking for TODO comments..."
+          if grep -rn "TODO" --include="*.tex" . > /tmp/todos.txt 2>&1; then
+            echo "::notice::Found TODO comments in .tex files"
+            echo "" >> reports/common-issues.log
+            echo "### 📝 TODO Comments" >> reports/common-issues.log
+            echo '```' >> reports/common-issues.log
+            head -20 /tmp/todos.txt >> reports/common-issues.log
+            echo '```' >> reports/common-issues.log
+          fi
 
-                  echo "::endgroup::"
+          # Check for common typos
+          echo "Checking for common LaTeX issues..."
+          if grep -rn "\\\\cite{}" --include="*.tex" .; then
+            echo "::error::Found empty \\cite{} command"
+            echo "- 🔴 Found empty \`\\cite{}\` command" >> reports/common-issues.log
+          fi
+          if grep -rn "\\\\ref{}" --include="*.tex" .; then
+            echo "::error::Found empty \\ref{} command"
+            echo "- 🔴 Found empty \`\\ref{}\` command" >> reports/common-issues.log
+          fi
 
-            - name: Upload lint reports
-              uses: actions/upload-artifact@v4
-              if: always()
-              with:
-                  name: lint-reports
-                  path: reports/
-                  retention-days: 30
+          echo "::endgroup::"
 
-    spell-check:
-        name: Spell Checking (Optional)
-        runs-on: ubuntu-latest
+      - name: Upload lint reports
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lint-reports
+          path: reports/
+          retention-days: 30
+
+  spell-check:
+    name: Spell Checking (Optional)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install aspell
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y aspell aspell-en aspell-de
+
+      - name: Run spell check
+        run: |
+          echo "::group::Spell checking .tex files"
+          find . -name "*.tex" -type f | while read file; do
+            echo "Spell checking: $file"
+            # Extract text and check spelling (ignoring LaTeX commands)
+            aspell list --mode=tex --lang=en < "$file" | sort | uniq | head -20 || true
+          done
+          echo "::endgroup::"
+          echo "::notice::Spell check is informational only and won't fail the build"
+
+  summary:
+    name: Quality Check Summary
+    runs-on: ubuntu-latest
+    needs: [latex-lint, spell-check]
+    if: always()
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: lint-reports
+          path: reports
         continue-on-error: true
 
-        steps:
-            - name: Checkout repository
-              uses: actions/checkout@v4
+      - name: Generate detailed summary
+        run: |
+          echo "# 📋 LaTeX Quality Check Results" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
 
-            - name: Install aspell
-              run: |
-                  sudo apt-get update
-                  sudo apt-get install -y aspell aspell-en aspell-de
+          # ChkTeX Results
+          echo "## 🔍 ChkTeX Linting" >> $GITHUB_STEP_SUMMARY
+          if [ -f reports/chktex.log ] && [ -s reports/chktex.log ]; then
+            issue_count=$(wc -l < reports/chktex.log)
+            echo "Found **${issue_count}** issues:" >> $GITHUB_STEP_SUMMARY
+            echo '```' >> $GITHUB_STEP_SUMMARY
+            head -50 reports/chktex.log >> $GITHUB_STEP_SUMMARY
+            echo '```' >> $GITHUB_STEP_SUMMARY
+          else
+            echo "✅ No issues found" >> $GITHUB_STEP_SUMMARY
+          fi
+          echo "" >> $GITHUB_STEP_SUMMARY
 
-            - name: Run spell check
-              run: |
-                  echo "::group::Spell checking .tex files"
-                  find . -name "*.tex" -type f | while read file; do
-                    echo "Spell checking: $file"
-                    # Extract text and check spelling (ignoring LaTeX commands)
-                    aspell list --mode=tex --lang=en < "$file" | sort | uniq | head -20 || true
-                  done
-                  echo "::endgroup::"
-                  echo "::notice::Spell check is informational only and won't fail the build"
+          # LaCheck Results
+          echo "## ✏️ LaCheck Syntax" >> $GITHUB_STEP_SUMMARY
+          if [ -f reports/lacheck.log ] && [ -s reports/lacheck.log ]; then
+            issue_count=$(wc -l < reports/lacheck.log)
+            echo "Found **${issue_count}** issues:" >> $GITHUB_STEP_SUMMARY
+            echo '```' >> $GITHUB_STEP_SUMMARY
+            head -50 reports/lacheck.log >> $GITHUB_STEP_SUMMARY
+            echo '```' >> $GITHUB_STEP_SUMMARY
+          else
+            echo "✅ No issues found" >> $GITHUB_STEP_SUMMARY
+          fi
+          echo "" >> $GITHUB_STEP_SUMMARY
 
-    summary:
-        name: Quality Check Summary
-        runs-on: ubuntu-latest
-        needs: [latex-lint, spell-check]
-        if: always()
+          # Common Issues
+          echo "## ⚠️ Common Issues" >> $GITHUB_STEP_SUMMARY
+          if [ -f reports/common-issues.log ] && [ -s reports/common-issues.log ]; then
+            cat reports/common-issues.log >> $GITHUB_STEP_SUMMARY
+          else
+            echo "✅ No common issues detected" >> $GITHUB_STEP_SUMMARY
+          fi
+          echo "" >> $GITHUB_STEP_SUMMARY
 
-        steps:
-            - name: Checkout repository
-              uses: actions/checkout@v4
-              
-            - name: Download artifacts
-              uses: actions/download-artifact@v4
-              with:
-                  name: lint-reports
-                  path: reports
-              continue-on-error: true
-
-            - name: Generate detailed summary
-              run: |
-                  echo "# 📋 LaTeX Quality Check Results" >> $GITHUB_STEP_SUMMARY
-                  echo "" >> $GITHUB_STEP_SUMMARY
-                  
-                  # ChkTeX Results
-                  echo "## 🔍 ChkTeX Linting" >> $GITHUB_STEP_SUMMARY
-                  if [ -f reports/chktex.log ] && [ -s reports/chktex.log ]; then
-                    issue_count=$(wc -l < reports/chktex.log)
-                    echo "Found **${issue_count}** issues:" >> $GITHUB_STEP_SUMMARY
-                    echo '```' >> $GITHUB_STEP_SUMMARY
-                    head -50 reports/chktex.log >> $GITHUB_STEP_SUMMARY
-                    echo '```' >> $GITHUB_STEP_SUMMARY
-                  else
-                    echo "✅ No issues found" >> $GITHUB_STEP_SUMMARY
-                  fi
-                  echo "" >> $GITHUB_STEP_SUMMARY
-                  
-                  # LaCheck Results
-                  echo "## ✏️ LaCheck Syntax" >> $GITHUB_STEP_SUMMARY
-                  if [ -f reports/lacheck.log ] && [ -s reports/lacheck.log ]; then
-                    issue_count=$(wc -l < reports/lacheck.log)
-                    echo "Found **${issue_count}** issues:" >> $GITHUB_STEP_SUMMARY
-                    echo '```' >> $GITHUB_STEP_SUMMARY
-                    head -50 reports/lacheck.log >> $GITHUB_STEP_SUMMARY
-                    echo '```' >> $GITHUB_STEP_SUMMARY
-                  else
-                    echo "✅ No issues found" >> $GITHUB_STEP_SUMMARY
-                  fi
-                  echo "" >> $GITHUB_STEP_SUMMARY
-                  
-                  # Common Issues
-                  echo "## ⚠️ Common Issues" >> $GITHUB_STEP_SUMMARY
-                  if [ -f reports/common-issues.log ] && [ -s reports/common-issues.log ]; then
-                    cat reports/common-issues.log >> $GITHUB_STEP_SUMMARY
-                  else
-                    echo "✅ No common issues detected" >> $GITHUB_STEP_SUMMARY
-                  fi
-                  echo "" >> $GITHUB_STEP_SUMMARY
-                  
-                  echo "---" >> $GITHUB_STEP_SUMMARY
-                  echo "*Check annotations in the Files Changed tab for inline feedback*" >> $GITHUB_STEP_SUMMARY
+          echo "---" >> $GITHUB_STEP_SUMMARY
+          echo "*Check annotations in the Files Changed tab for inline feedback*" >> $GITHUB_STEP_SUMMARY
