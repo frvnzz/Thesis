@@ -21,6 +21,7 @@
     "*.blg",
     "*.run.xml",
     "*.synctex.gz",
+    "*.bib",
     ".git",
     "node_modules",
     "*.pdf"

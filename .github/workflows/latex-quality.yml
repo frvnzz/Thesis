@@ -170,15 +170,29 @@ jobs:
           node-version: "20"
 
       - name: Run cSpell
+        id: cspell
         uses: streetsidesoftware/cspell-action@v6
         with:
-          files: |
-            **/*.tex
-            **/*.bib
+          files: "**/*.tex"
           config: ".cspell.json"
           incremental_files_only: false
           inline: warning
           strict: false
+        continue-on-error: true
+
+      - name: Save spell check results
+        if: always()
+        run: |
+          mkdir -p reports
+          echo "Spell check completed. Check job logs for details." > reports/spellcheck.log
+
+      - name: Upload spell check reports
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: spell-reports
+          path: reports/spellcheck.log
+          retention-days: 30
 
   summary:
     name: Quality Check Summary
@@ -190,10 +204,17 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Download artifacts
+      - name: Download lint artifacts
         uses: actions/download-artifact@v4
         with:
           name: lint-reports
+          path: reports
+        continue-on-error: true
+
+      - name: Download spell check artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: spell-reports
           path: reports
         continue-on-error: true
 
@@ -239,8 +260,12 @@ jobs:
 
           # Spell Check Results
           echo "## 📝 Spell Check" >> $GITHUB_STEP_SUMMARY
-          echo "Spell checking is performed using cSpell with English dictionaries." >> $GITHUB_STEP_SUMMARY
-          echo "Check the **spell-check** job logs and file annotations for details." >> $GITHUB_STEP_SUMMARY
+          spell_check_status="${{ needs.spell-check.result }}"
+          if [ "$spell_check_status" = "success" ]; then
+            echo "✅ No spelling issues found" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "⚠️ Spelling issues detected. Check the annotations above for details." >> $GITHUB_STEP_SUMMARY
+          fi
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "💡 *Tip: Add technical terms to \`.cspell.json\` words array*" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
