@@ -1,0 +1,24 @@
+{
+    "name": "thesis-latex-quality",
+    "version": "1.0.0",
+    "description": "LaTeX quality checking and spell checking for thesis project",
+    "private": true,
+    "scripts": {
+        "spell-check": "cspell '**/*.tex'",
+        "spell-check:verbose": "cspell '**/*.tex' --show-suggestions"
+    },
+    "devDependencies": {
+        "@cspell/dict-de-at": "^1.2.2",
+        "@cspell/dict-de-de": "^4.1.2",
+        "@cspell/dict-lorem-ipsum": "^4.0.5",
+        "cspell": "^9.3.2"
+    },
+    "keywords": [
+        "latex",
+        "spell-check",
+        "thesis",
+        "quality"
+    ],
+    "author": "",
+    "license": "MIT"
+}

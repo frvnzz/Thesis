@@ -169,9 +169,8 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Install German dictionaries for cSpell
-        run: |
-          npm install @cspell/dict-de-de @cspell/dict-de-at @cspell/dict-lorem-ipsum
+      - name: Install dependencies
+        run: npm ci
 
       - name: Run cSpell
         id: cspell
