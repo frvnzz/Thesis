@@ -56,50 +56,50 @@ jobs:
           fi
           echo "::endgroup::"
 
-            - name: Run lacheck (LaTeX syntax checker)
-              run: |
-                  echo "::group::Running lacheck on all .tex files"
-                  find . -name "*.tex" -type f | while read file; do
-                    echo "Checking: $file"
-                    lacheck "$file" 2>&1 | grep -v "Could not open" >> reports/lacheck.log || true
-                  done
-                  
-                  # Display results with annotations
-                  if [ -f reports/lacheck.log ] && [ -s reports/lacheck.log ]; then
-                    while IFS= read -r line; do
-                      if [[ $line =~ ^\"(.+)\",\ line\ ([0-9]+):(.+)$ ]]; then
-                        file="${BASH_REMATCH[1]}"
-                        line_num="${BASH_REMATCH[2]}"
-                        msg="${BASH_REMATCH[3]}"
-                        echo "::warning file=${file},line=${line_num}::lacheck:${msg}"
-                      fi
-                      echo "$line"
-                    done < reports/lacheck.log
-                  fi
-                  echo "::endgroup::"
+      - name: Run lacheck (LaTeX syntax checker)
+        run: |
+          echo "::group::Running lacheck on all .tex files"
+          find . -name "*.tex" -type f | while read file; do
+            echo "Checking: $file"
+            lacheck "$file" 2>&1 | grep -v "Could not open" >> reports/lacheck.log || true
+          done
 
-            - name: Check for undefined references
-              run: |
-                  echo "::group::Checking for undefined references"
-                  cd Thesis
-                  pdflatex -interaction=nonstopmode -halt-on-error main.tex || true
-                  biber main || true
-                  pdflatex -interaction=nonstopmode -halt-on-error main.tex || true
-                  pdflatex -interaction=nonstopmode -halt-on-error main.tex || true
+          # Display results with annotations
+          if [ -f reports/lacheck.log ] && [ -s reports/lacheck.log ]; then
+            while IFS= read -r line; do
+              if [[ $line =~ ^\"(.+)\",\ line\ ([0-9]+):(.+)$ ]]; then
+                file="${BASH_REMATCH[1]}"
+                line_num="${BASH_REMATCH[2]}"
+                msg="${BASH_REMATCH[3]}"
+                echo "::warning file=${file},line=${line_num}::lacheck:${msg}"
+              fi
+              echo "$line"
+            done < reports/lacheck.log
+          fi
+          echo "::endgroup::"
 
-                  if grep -i "undefined" main.log; then
-                    echo "::warning::Found undefined references or citations"
-                  fi
+      - name: Check for undefined references
+        run: |
+          echo "::group::Checking for undefined references"
+          cd Thesis
+          pdflatex -interaction=nonstopmode -halt-on-error main.tex || true
+          biber main || true
+          pdflatex -interaction=nonstopmode -halt-on-error main.tex || true
+          pdflatex -interaction=nonstopmode -halt-on-error main.tex || true
 
-                  if grep -i "warning" main.log | grep -v "Package" | grep -v "Font"; then
-                    echo "::warning::LaTeX warnings detected"
-                  fi
-                  echo "::endgroup::"
+          if grep -i "undefined" main.log; then
+            echo "::warning::Found undefined references or citations"
+          fi
 
-            - name: Validate bibliography file
-              run: |
-                  echo "::group::Validating bibliography"
-                  if [ -f "Thesis/biblatex.bib" ]; then
+          if grep -i "warning" main.log | grep -v "Package" | grep -v "Font"; then
+            echo "::warning::LaTeX warnings detected"
+          fi
+          echo "::endgroup::"
+
+      - name: Validate bibliography file
+        run: |
+          echo "::group::Validating bibliography"
+          if [ -f "Thesis/biblatex.bib" ]; then
             biber --tool --validate-datamodel Thesis/biblatex.bib || true
           fi
           echo "::endgroup::"
