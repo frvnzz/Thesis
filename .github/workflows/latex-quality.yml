@@ -169,6 +169,11 @@ jobs:
         with:
           node-version: "20"
 
+      - name: Install German dictionaries for cSpell
+        run: |
+          npm install -g @cspell/dict-de-de
+          npm install -g @cspell/dict-de-at
+
       - name: Run cSpell
         id: cspell
         uses: streetsidesoftware/cspell-action@v6
