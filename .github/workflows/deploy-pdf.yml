@@ -71,8 +71,8 @@ jobs:
                   </head>
                   <body>
                     <div class="header">
-                      <h1><a href="https://github.com/${{ github.repository }}" style="color: inherit; text-decoration: none;">Informed Redesign of the HYPO NOE Mobile Banking App</a></h1>
-                      <a href="thesis.pdf" download>↓ Download PDF</a>
+                      <h1>Informed Redesign of the HYPO NOE Mobile Banking App</h1>
+                      <a href="https://github.com/${{ github.repository }}">GitHub ↗</a>
                     </div>
                     <div class="viewer">
                       <iframe src="thesis.pdf" title="Thesis PDF"></iframe>
