@@ -1,0 +1,98 @@
+name: Build & Deploy Thesis PDF
+
+on:
+    push:
+        branches: [main]
+        paths:
+            - "**.tex"
+            - "**.bib"
+            - "**.bst"
+            - "Figures/**"
+            - ".github/workflows/deploy-pdf.yml"
+    workflow_dispatch: # allow manual trigger
+
+permissions:
+    contents: read
+    pages: write
+    id-token: write
+
+concurrency:
+    group: "pages"
+    cancel-in-progress: true
+
+jobs:
+    build-and-deploy:
+        name: Build LaTeX & Deploy to Pages
+        runs-on: ubuntu-latest
+        environment:
+            name: github-pages
+            url: ${{ steps.deployment.outputs.page_url }}
+
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+
+            - name: Compile LaTeX
+              uses: xu-cheng/latex-action@v3
+              with:
+                  working_directory: Thesis
+                  root_file: main.tex
+                  latexmk_use_xelatex: false
+
+            - name: Prepare Pages site
+              run: |
+                  mkdir -p _site
+                  cp Thesis/main.pdf _site/thesis.pdf
+                  cat > _site/index.html << 'HTMLEOF'
+                  <!DOCTYPE html>
+                  <html lang="en">
+                  <head>
+                    <meta charset="UTF-8" />
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+                    <title>Thesis – Franz-Aurel Huber</title>
+                    <style>
+                      * { margin: 0; padding: 0; box-sizing: border-box; }
+                      html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #1a1a2e; color: #e0e0e0; }
+                      .header { padding: 12px 20px; background: #16213e; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid #0f3460; }
+                      .header h1 { font-size: 1rem; font-weight: 600; color: #e0e0e0; }
+                      .header a { color: #4cc9f0; text-decoration: none; font-size: 0.875rem; padding: 6px 14px; border: 1px solid #4cc9f0; border-radius: 6px; transition: all 0.2s; }
+                      .header a:hover { background: #4cc9f0; color: #1a1a2e; }
+                      .viewer { flex: 1; display: flex; height: calc(100vh - 52px); }
+                      .viewer iframe { width: 100%; height: 100%; border: none; }
+                      /* Mobile: show download prompt instead of iframe */
+                      .mobile-fallback { display: none; flex-direction: column; align-items: center; justify-content: center; height: calc(100vh - 52px); text-align: center; padding: 2rem; }
+                      .mobile-fallback p { margin-bottom: 1.5rem; font-size: 1.1rem; line-height: 1.6; max-width: 400px; }
+                      .mobile-fallback a { display: inline-block; color: #1a1a2e; background: #4cc9f0; text-decoration: none; font-size: 1rem; font-weight: 600; padding: 14px 28px; border-radius: 8px; }
+                      @media (max-width: 768px) {
+                        .viewer { display: none; }
+                        .mobile-fallback { display: flex; }
+                      }
+                    </style>
+                  </head>
+                  <body>
+                    <div class="header">
+                      <h1>Informed Redesign of the HYPO NOE Mobile Banking App</h1>
+                      <a href="thesis.pdf" download>↓ Download PDF</a>
+                    </div>
+                    <div class="viewer">
+                      <iframe src="thesis.pdf" title="Thesis PDF"></iframe>
+                    </div>
+                    <div class="mobile-fallback">
+                      <p>For the best reading experience on mobile, open the PDF directly in your device's viewer.</p>
+                      <a href="thesis.pdf">Open PDF</a>
+                    </div>
+                  </body>
+                  </html>
+                  HTMLEOF
+
+            - name: Setup Pages
+              uses: actions/configure-pages@v4
+
+            - name: Upload artifact
+              uses: actions/upload-pages-artifact@v3
+              with:
+                  path: _site
+
+            - name: Deploy to GitHub Pages
+              id: deployment
+              uses: actions/deploy-pages@v4
