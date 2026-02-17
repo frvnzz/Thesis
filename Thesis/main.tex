@@ -70,12 +70,12 @@
     pdftoolbar=true,        % show Acrobat’s toolbar?    pdfmenubar=true,        % show Acrobat’s menu?
     pdffitwindow=false,     % window fit to page when opened
     pdfstartview={FitH},    % fits the width of the page to the window
-    pdftitle={My title},    % title
-    pdfauthor={Author},     % author
-    pdfsubject={Subject},   % subject of the document
-    pdfcreator={Creator},   % creator of the document
-    pdfproducer={Producer}, % producer of the document
-    pdfkeywords={keyword1} {key2} {key3}, % list of keywords
+    pdftitle={\workTitle},    % title
+    pdfauthor={\studentFirstName{} \studentLastName},     % author
+    pdfsubject={Bachelor Thesis},   % subject of the document
+    pdfcreator={\studentFirstName{} \studentLastName},   % creator of the document
+    pdfproducer={LaTeX},    % producer of the document
+    pdfkeywords={usability} {user experience} {mobile banking} {redesign} {HYPO NOE}, % list of keywords
     pdfnewwindow=true,      % links in new window
     colorlinks=true,        % false: boxed links; true: colored links
     linkcolor=black,        % color of internal links (change box color with linkbordercolor)
@@ -269,16 +269,16 @@
 
 \begin{document}
 \ifUseGermanVersion
-	\selectlanguage{ngerman}
+    \selectlanguage{ngerman}
 \else
-	\selectlanguage{english}
+    \selectlanguage{english}
 \fi
 
 % Select the right main page ;-)
 \ifUseGermanVersion
-	\input{TemplateElements/TitelPage_de}
+    \input{TemplateElements/TitelPage_de}
 \else
-	\input{TemplateElements/TitelPage_en}
+    \input{TemplateElements/TitelPage_en}
 \fi
 
 % \part No numbering in the table of contend
@@ -291,19 +291,19 @@
 
 \pagestyle{plain}
 \ifUseGermanVersion
-	\include{TemplateElements/a_Erklaerung}
+    \include{TemplateElements/a_Erklaerung}
 \else
-	\include{TemplateElements/a_Declaration}
+    \include{TemplateElements/a_Declaration}
 \fi
 
 \newpage
 \ifUseGermanVersion
-	\include{Chapters/b_Kurzfassung}
-	\include{Chapters/b_Abstract}
+    \include{Chapters/b_Kurzfassung}
+    \include{Chapters/b_Abstract}
 
 \else
-	\include{Chapters/b_Abstract}
-	%\include{Chapters/b_Kurzfassung}
+    \include{Chapters/b_Abstract}
+    %\include{Chapters/b_Kurzfassung}
 \fi
 
 
@@ -339,33 +339,33 @@
 \printbibliography
 
 \ifUseGermanVersion
-	% Figures
-	\newpage
-	\addcontentsline{toc}{chapter}{Abbildungsverzeichnis}
-	\listoffigures
-	% Tables
-	\newpage
-	\addcontentsline{toc}{chapter}{Tabellenverzeichnis}
-	\listoftables
-	% Listings
-	\newpage
-	\addcontentsline{toc}{chapter}{Quellcodeverzeichnis}
-	\lstlistoflistings
-	\newpage
+    % Figures
+    \newpage
+    \addcontentsline{toc}{chapter}{Abbildungsverzeichnis}
+    \listoffigures
+    % Tables
+    \newpage
+    \addcontentsline{toc}{chapter}{Tabellenverzeichnis}
+    \listoftables
+    % Listings
+    \newpage
+    \addcontentsline{toc}{chapter}{Quellcodeverzeichnis}
+    \lstlistoflistings
+    \newpage
 \else
-	% Figures
-	\newpage
-	\addcontentsline{toc}{chapter}{List of Figures}
-	\listoffigures
-	% Tables
-	\newpage
-	\addcontentsline{toc}{chapter}{List of Tables}
-	\listoftables
-	% Listings
-	\newpage
-	\addcontentsline{toc}{chapter}{List of Listings}
-	\lstlistoflistings
-	\newpage
+    % Figures
+    \newpage
+    \addcontentsline{toc}{chapter}{List of Figures}
+    \listoffigures
+    % Tables
+    \newpage
+    \addcontentsline{toc}{chapter}{List of Tables}
+    \listoftables
+    % Listings
+    \newpage
+    \addcontentsline{toc}{chapter}{List of Listings}
+    \lstlistoflistings
+    \newpage
 \fi
 
 % ============================================
