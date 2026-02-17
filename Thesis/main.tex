@@ -269,16 +269,16 @@
 
 \begin{document}
 \ifUseGermanVersion
-  \selectlanguage{ngerman}
+	\selectlanguage{ngerman}
 \else
-  \selectlanguage{english}
+	\selectlanguage{english}
 \fi
 
 % Select the right main page ;-)
 \ifUseGermanVersion
-  \input{TemplateElements/TitelPage_de}
+	\input{TemplateElements/TitelPage_de}
 \else
-  \input{TemplateElements/TitelPage_en}
+	\input{TemplateElements/TitelPage_en}
 \fi
 
 % \part No numbering in the table of contend
@@ -291,19 +291,19 @@
 
 \pagestyle{plain}
 \ifUseGermanVersion
-  \include{TemplateElements/a_Erklaerung}
+	\include{TemplateElements/a_Erklaerung}
 \else
-  \include{TemplateElements/a_Declaration}
+	\include{TemplateElements/a_Declaration}
 \fi
 
 \newpage
 \ifUseGermanVersion
-  \include{Chapters/b_Kurzfassung}
-  \include{Chapters/b_Abstract}
+	\include{Chapters/b_Kurzfassung}
+	\include{Chapters/b_Abstract}
 
 \else
-  \include{Chapters/b_Abstract}
-  %\include{Chapters/b_Kurzfassung}
+	\include{Chapters/b_Abstract}
+	%\include{Chapters/b_Kurzfassung}
 \fi
 
 
@@ -321,21 +321,15 @@
 \newpage
 
 % /*================================
-% =            EXAMPLE            =
-% ================================*/
-
-% Delete this include at the end
-\include{Example}
-
-% /*================================
 % =            CONTENTS            =
 % ================================*/
 
 \include{Chapters/01_Introduction}
-\include{Chapters/02_Method}
-\include{Chapters/03_Results}
-\include{Chapters/04_Discussion}
-\include{Chapters/05_Conclusion}
+\include{Chapters/02_Background}
+\include{Chapters/03_Method}
+\include{Chapters/04_Results}
+\include{Chapters/05_Discussion}
+\include{Chapters/06_Conclusion}
 
 \pagestyle{plain}
 
@@ -345,33 +339,33 @@
 \printbibliography
 
 \ifUseGermanVersion
-  % Figures
-  \newpage
-  \addcontentsline{toc}{chapter}{Abbildungsverzeichnis}
-  \listoffigures
-  % Tables
-  \newpage
-  \addcontentsline{toc}{chapter}{Tabellenverzeichnis}
-  \listoftables
-  % Listings
-  \newpage
-  \addcontentsline{toc}{chapter}{Quellcodeverzeichnis}
-  \lstlistoflistings
-  \newpage
+	% Figures
+	\newpage
+	\addcontentsline{toc}{chapter}{Abbildungsverzeichnis}
+	\listoffigures
+	% Tables
+	\newpage
+	\addcontentsline{toc}{chapter}{Tabellenverzeichnis}
+	\listoftables
+	% Listings
+	\newpage
+	\addcontentsline{toc}{chapter}{Quellcodeverzeichnis}
+	\lstlistoflistings
+	\newpage
 \else
-  % Figures
-  \newpage
-  \addcontentsline{toc}{chapter}{List of Figures}
-  \listoffigures
-  % Tables
-  \newpage
-  \addcontentsline{toc}{chapter}{List of Tables}
-  \listoftables
-  % Listings
-  \newpage
-  \addcontentsline{toc}{chapter}{List of Listings}
-  \lstlistoflistings
-  \newpage
+	% Figures
+	\newpage
+	\addcontentsline{toc}{chapter}{List of Figures}
+	\listoffigures
+	% Tables
+	\newpage
+	\addcontentsline{toc}{chapter}{List of Tables}
+	\listoftables
+	% Listings
+	\newpage
+	\addcontentsline{toc}{chapter}{List of Listings}
+	\lstlistoflistings
+	\newpage
 \fi
 
 % ============================================
