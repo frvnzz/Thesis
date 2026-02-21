@@ -50,7 +50,8 @@ jobs:
             <meta charset="UTF-8" />
             <meta name="viewport" content="width=device-width, initial-scale=1.0" />
             <title>Thesis – Franz-Aurel Huber</title>
-            <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' viewBox='0 0 24 24'><style>path{stroke:%23111}@media(prefers-color-scheme:dark){path{stroke:%23fff}}</style><path stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M12 6.03v13m0-13c-2.819-.831-4.715-1.076-8.029-1.023A.99.99 0 0 0 3 6v11c0 .563.466 1.014 1.03 1.007 3.122-.043 5.018.212 7.97 1.023m0-13c2.819-.831 4.715-1.076 8.029-1.023A.99.99 0 0 1 21 6v11c0 .563-.466 1.014-1.03 1.007-3.122-.043-5.018.212-7.97 1.023'/></svg>" />
+            <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' viewBox='0 0 24 24'><style>path{stroke:%23111}@media(prefers-color-scheme:dark){path{stroke:%23fff}}</style><path stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M12 6.03v13m0-13c-2.819-.831-4.715-1.076-8.029-1.023A.99.99 0 0 0 3 6v11c0 .563.466 1.014 1.03 1.007 3.122-.043 5.018.212 7.97 1.023m0-13c2.819-.831 4.715-1.076 8.029-1.023A.99.99 0 0 1 21 6v11c0 .563-.466 1.014-1.03 1.007-3.122-.043-5.018.212-7.97 1.023'/></svg>" />
+            <link rel="icon" type="image/png" id="png-favicon" />
             <style>
               * { margin: 0; padding: 0; box-sizing: border-box; }
               html, body { height: 100%; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #1a1a2e; color: #e0e0e0; }
@@ -84,8 +85,16 @@ jobs:
               <a href="thesis.pdf">Open PDF</a>
             </div>
             <script>
-              var v = Date.now();
-              document.getElementById('pdf-frame').src = 'thesis.pdf?v=' + v;
+              document.getElementById('pdf-frame').src = 'thesis.pdf?v=' + Date.now();
+              (function() {
+                var B = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABmJLR0QA/wD/AP+gvaeTAAABcElEQVRYhe3WzUpVURjG8Z8moaEzP8KBNAgRs2aiIOJAEG/AnHUHTboDr8Gb8OMWGgRhWjPNkEIHOSp1qHmIjjZYb5Ht0a0H8WOy/rDY714f73petWGvh0zmgWmqe+/AW7zEo+g7xAF+YxdfsY1/dWtb8DzW9qEHnWiP8So2MB85LwhowScMNyD8GCt4HzkmMYa2BtZ+ibn1BRjH6T21sWLVNZ4W4tdYjrhdOs5u9OMFRjCKxzHnL9bwGd/wA3vSZ6sd9wyWIu69TEAZh9F2sFron8VCxG+w2ECuCzTfZFFwUhLfm4BbIQvIArKALCALKF5G1UI8Gs8/qGBfMiW/XP/fb5Zu1k50oRVPCjnP7VUUsCnd1U14V5L8CFtYj7k1pjCNVxiMDcs4lVzVpcxJFd6VETmJPc6o94Qk0zEkecJWyZB0SaZkIMa6SwrYi+q+S2ZkX/ISFenYNyWzcqWARniGCcnGwUd8wM8b5stkHo7/fyt0QQ1OhhIAAAAASUVORK5CYII=';
+                var W = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABmJLR0QA/wD/AP+gvaeTAAABiElEQVRYhe3Wu2pVQRTG8d+KQaLELoliIRYSxFsnBg7BQhBfQO18AxvfIM/gS3h5BQtBvHZqRAxaaGUSy6MGMWdZzBzYJPvEQ9Ck2V81M3td/rOKPR+dOu2zornJzCO4jfM4UI/7+IZVfMFbfIyI31tyJ3Gq5p7AUcxguoZs4g3uRkR/G0At8AwXxwD/iad4VGtcQQ+Hxsh9hd7WC8jMxdw79YZ9JxsMxxrrGxHxsIJNK+OcwzzO4hIWcLDG/8ILvMQ7rGANq8NxZ+Z1PKjxx9sAWlUL9PEJzxsTu4l7dXsrIu7/rVabJnaTVDUYsd4zgH+iDqAD6AA6gA6g+RhtNtYLmQk/sIF1xZR8jYgd//uZOaG8rDOYxRQOK6/ntl5NgGWkYjDujKj/PTPf43WNHepqZl3ABZypDUcyKq6qlX4pMwf/0YgMMnOp2TNaIOZxTvGEU4qnm1VMyen6bW7E7dbq7T4oHnJd8RIbytiXI2JlR4BxlJkncRmL9egJHkfE593U69RpX/UHGro5qDBPKkAAAAAASUVORK5CYII=';
+                var el = document.getElementById('png-favicon');
+                var mq = matchMedia('(prefers-color-scheme: dark)');
+                function set(e) { el.href = e.matches ? W : B; }
+                set(mq);
+                mq.addEventListener('change', set);
+              })();
             </script>
           </body>
           </html>
