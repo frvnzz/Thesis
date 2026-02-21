@@ -1,58 +1,130 @@
 \chapter{Introduction}
 \label{ch:introduction}
 
-This chapter introduces the topic area of the thesis, presents the problem and motivation, defines the research gap and questions, outlines the scope and limitations, and provides an overview of the research design.
+This chapter introduces the topic area of the thesis, presents the problem and
+motivation, defines the research gap and questions, outlines the scope and
+limitations, and provides an overview of the research design.
 
 \section{Problem Statement \& Motivation}
 \label{sec:problem_motivation}
 
-User interface and user experience (UI/UX) design has undergone a significant shift in the last decade, evolving from purely functional interfaces to experiences that are also emotionally and aesthetically pleasing. \textcite{bolliniBeautifulInterfacesUser2017} emphasises that the beauty of an interface significantly influences user engagement, underscoring the need for designers to consider cultural and emotional aspects alongside the usability of the system. This aligns with the current trend of designing interfaces that not only serve their function but also create a meaningful connection with users.
+User interface and user experience (UI/UX) design has undergone a significant
+shift in the last decade, evolving from purely functional interfaces to
+experiences that are also emotionally and aesthetically pleasing.
+\textcite{bolliniBeautifulInterfacesUser2017} emphasises that the beauty of an
+interface significantly influences user engagement, underscoring the need for
+designers to consider cultural and emotional aspects alongside the usability of
+the system. This aligns with the current trend of designing interfaces that not
+only serve their function but also create a meaningful connection with users.
 
-In specific application domains, these challenges become even more complex. In the automotive sector, for instance, \textcite{meixnerAutomotiveUserInterfaces2017} highlight how in-car interfaces must balance safety with usability. Minimalistic and intuitive design, as well as amenities like voice control to minimise distraction, are key features in this context---and the ultimate goal should always be ease of use. While the domain differs, the underlying principle that interfaces should be quick and intuitive to operate is directly transferable to mobile banking, where users expect to complete financial tasks efficiently and without friction.
+In specific application domains, these challenges become even more complex. In
+the automotive sector, for instance,
+\textcite{meixnerAutomotiveUserInterfaces2017} highlight how in-car interfaces
+must balance safety with usability. Minimalistic and intuitive design, as well
+as amenities like voice control to minimise distraction, are key features in
+this context---and the ultimate goal should always be ease of use. While the
+domain differs, the underlying principle that interfaces should be quick and
+intuitive to operate is directly transferable to mobile banking, where users
+expect to complete financial tasks efficiently and without friction.
 
-An important and increasingly pressing aspect of modern UI/UX design is accessibility. The European Union has mandated specific accessibility rules through the European Accessibility Act \parencite[EAA;][]{DirectiveEU20192019}. This act aims to improve accessibility for people with disabilities across various sectors by 28~June~2025. For banks, this means that their user interfaces must not only be aesthetically pleasing and functional but also accessible to all users. The EAA requires that public and private digital services, including banking apps, meet specific accessibility standards to ensure that users with visual, auditory, or cognitive impairments can effectively navigate these platforms. This makes accessibility a central concern in any banking app redesign.
+An important and increasingly pressing aspect of modern UI/UX design is
+accessibility. The European Union has mandated specific accessibility rules
+through the European Accessibility Act \parencite[EAA;][]{DirectiveEU20192019}.
+This act aims to improve accessibility for people with disabilities across
+various sectors by 28~June~2025. For banks, this means that their user
+interfaces must not only be aesthetically pleasing and functional but also
+accessible to all users. The EAA requires that public and private digital
+services, including banking apps, meet specific accessibility standards to
+ensure that users with visual, auditory, or cognitive impairments can
+effectively navigate these platforms. This makes accessibility a central concern
+in any banking app redesign.
 
-Although mobile banking usability has been examined in the literature \parencite[e.g.,][]{anaghashindeUsabilityMobileBanking2023, ubamUserInterfaceUser2021, komandlaTransformingFinancialInteractions2024}, there is a lack of research on leveraging highly intuitive interface principles from other sectors---such as automotive UI---to improve the user experience and usability of banking apps. This thesis addresses that gap by proposing an informed redesign of the HYPO NOE mobile banking app.
+Although the usability of mobile banking has been examined in the literature
+\parencite[e.g.,][]{anaghashindeUsabilityMobileBanking2023,
+ubamUserInterfaceUser2021, komandlaTransformingFinancialInteractions2024}, there
+is a lack of research on leveraging highly intuitive interface principles from
+other sectors---such as automotive UI---to improve the user experience and
+usability of banking apps. This thesis addresses that gap by proposing an
+informed redesign of the HYPO NOE mobile banking app.
 
-The author's personal motivation stems from being a long-term user of the HYPO NOE app and noticing various usability and aesthetic shortcomings over time. The scientific motivation is to systematically evaluate these shortcomings and to provide quantitative evidence of improvement through a redesigned prototype, thereby contributing to the body of knowledge on mobile banking UX.
+The author's personal motivation stems from being a long-term user of the HYPO
+NOE app and noticing various usability and aesthetic shortcomings over time. The
+scientific motivation is to systematically evaluate these shortcomings and to
+provide quantitative evidence of improvement through a redesigned prototype,
+thereby contributing to the body of knowledge on mobile banking UX.
 
 
 \section{Research Gap}
 \label{sec:research_gap}
 
-While mobile banking usability has been investigated in prior work, the existing literature lacks studies that draw on highly intuitive interface paradigms from adjacent domains---such as automotive user interfaces---to systematically improve the user experience of banking apps. Furthermore, few studies combine a heuristic evaluation of a live banking app with a comparative user study that measures both pragmatic usability (via the System Usability Scale) and hedonic quality (via the User Experience Questionnaire). This thesis aims to fill this gap.
+While mobile banking usability has been investigated in prior work, the existing
+literature lacks studies that draw on highly intuitive interface paradigms from
+adjacent domains---such as automotive user interfaces---to systematically
+improve the user experience of banking apps. Furthermore, few studies combine a
+heuristic evaluation of a live banking app with a comparative user study that
+measures both pragmatic usability (via the System Usability Scale) and hedonic
+quality (via the User Experience Questionnaire). This thesis aims to fill this
+gap.
 
 
 \section{Research Questions}
 \label{sec:research_questions}
 
-Based on the identified research gap, this thesis addresses the following five research questions:
+Based on the identified research gap, this thesis addresses the following five
+research questions:
 
 \begin{description}
-  \item[RQ1:] What are the current usability and user experience problems of the HYPO NOE mobile app?
-  \item[RQ2:] What are the current hedonic (aesthetic, emotional) problems of the HYPO NOE mobile app?
-  \item[RQ3:] How can the HYPO NOE mobile app be improved in terms of aesthetics, usability, and overall UX while maintaining the HYPO NOE brand identity?
-  \item[RQ4:] To what extent does the redesigned prototype improve perceived usability compared to the current app?
-  \item[RQ5:] To what extent does the redesigned prototype improve hedonic/UX factors (aesthetics, attractiveness, stimulation) compared to the current app?
+  \item[RQ1:] What are the current usability and user experience problems of the
+  HYPO NOE mobile app?
+  \item[RQ2:] What are the current hedonic (aesthetic, emotional) problems of
+  the HYPO NOE mobile app?
+  \item[RQ3:] How can the HYPO NOE mobile app be improved in terms of
+  aesthetics, usability, and overall UX while maintaining the HYPO NOE brand
+  identity?
+  \item[RQ4:] To what extent does the redesigned prototype improve perceived
+  usability compared to the current app?
+  \item[RQ5:] To what extent does the redesigned prototype improve hedonic/UX
+  factors (aesthetics, attractiveness, stimulation) compared to the current app?
 \end{description}
 
 
 \section{Scope \& Limitations}
 \label{sec:scope_limitations}
 
-This thesis focuses exclusively on the HYPO NOE mobile banking app. The heuristic evaluation is performed by the author as a single evaluator (and long-term user of the app); no additional expert evaluators are recruited due to the scope and timeframe of the thesis. The redesign is implemented as a high-fidelity Figma prototype rather than a fully functional application. The comparative user study is conducted via an online questionnaire in which participants interact with both the baseline replica and the redesigned prototype in Figma. These boundaries are acknowledged as limitations and are discussed further in Chapter~\ref{ch:discussion}.
+This thesis focuses exclusively on the HYPO NOE mobile banking app. The
+heuristic evaluation is performed by the author as a single evaluator (and
+long-term user of the app); no additional expert evaluators are recruited due to
+the scope and timeframe of the thesis. The redesign is implemented as a
+high-fidelity Figma prototype rather than a fully functional application. The
+comparative user study is conducted via an online questionnaire in which
+participants interact with both the baseline replica and the redesigned
+prototype in Figma. These boundaries are acknowledged as limitations and are
+discussed further in Chapter~\ref{ch:discussion}.
 
 
 \section{Research Design Overview}
 \label{sec:research_design}
 
-This section provides a brief overview of the research approach. The study follows a mixed-methods design comprising four sequential phases:
+This section provides a brief overview of the research approach. The study
+follows a mixed-methods design comprising four sequential phases:
 
 \begin{enumerate}
-  \item \textbf{Heuristic Evaluation:} A structured inspection of the live HYPO NOE app using Nielsen's 10 usability heuristics to identify current usability and hedonic issues (Chapter~\ref{ch:heuristic_evaluation}).
-  \item \textbf{Baseline Prototype:} Creation of a high-fidelity Figma replica of the current app to serve as a controlled baseline for the comparative study (Chapter~\ref{ch:design_implementation}).
-  \item \textbf{Redesigned Prototype:} Development of a new design concept, implemented as a high-fidelity Figma prototype, informed by the heuristic evaluation findings and the literature (Chapter~\ref{ch:design_implementation}).
-  \item \textbf{Comparative User Study:} A within-subject study in which participants interact with both prototypes and complete SUS and UEQ-Short questionnaires, supplemented by open-ended questions (Chapter~\ref{ch:comparative_study}).
+  \item \textbf{Heuristic Evaluation:} A structured inspection of the HYPO
+  NOE app using Nielsen's 10 usability heuristics to identify current usability
+  and hedonic issues (Chapter~\ref{ch:heuristic_evaluation}).
+  \item \textbf{Baseline Prototype:} Creation of a high-fidelity Figma replica
+  of the current app to serve as a controlled baseline for the comparative study
+  (Chapter~\ref{ch:design_implementation}).
+  \item \textbf{Redesigned Prototype:} Development of a new design concept,
+  implemented as a high-fidelity Figma prototype, informed by the heuristic
+  evaluation findings and the literature
+  (Chapter~\ref{ch:design_implementation}).
+  \item \textbf{Comparative User Study:} A within-subject study in which
+  participants interact with both prototypes and complete SUS and UEQ-Short
+  questionnaires, supplemented by open-ended questions
+  (Chapter~\ref{ch:comparative_study}).
 \end{enumerate}
 
-The results of the comparative study are presented in Chapter~\ref{ch:results}, interpreted and discussed in Chapter~\ref{ch:discussion}, and the thesis concludes with a summary and outlook in Chapter~\ref{ch:conclusion}.
+The results of the comparative study are presented in Chapter~\ref{ch:results},
+interpreted and discussed in Chapter~\ref{ch:discussion}, and the thesis
+concludes with a summary and outlook in Chapter~\ref{ch:conclusion}.
