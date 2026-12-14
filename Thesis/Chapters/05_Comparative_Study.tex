@@ -1,53 +1,89 @@
 \chapter{Comparative User Study}
 \label{ch:comparative_study}
 
-This chapter details the design, procedure, and instruments of the
-within-subject comparative study conducted to evaluate the redesigned prototype
-against the baseline.
+To better understand the effectiveness of the proposed redesign, a user study has been developed. This study relies on the SUS, UEQ-S, and qualitative feedback to compare the two prototypes. 
 
 \section{Participants and Sampling}
 \label{sec:participants}
 
-This section describes the recruitment strategy, sample size, and
-inclusion/exclusion criteria.
+Participants were recruited to an unmoderated survey using Useberry, a tool that enables importing Figma prototypes, followed by tasks and questions. The link is distributed among the circle of acquaintances of the thesis author, as well as within university-related channels (e.g., student groups). The minimum sample size was set to be 15.\par
 
-% Recruitment strategy, sample size, inclusion/exclusion criteria
-
+There is only one exclusion criterion, which is the need for a participant to be proficient in English and German. This is because the HYPO NOE banking application is only available in German, and subsequently, all prototypes that have been developed as part of this thesis are also in German. In contrast, the survey itself (including SUS and UEQ-S) is in English, as these standardized questionnaires are typically used in their original language to guarantee the highest possible validity and comparability to other scores.\par
 
 \section{Study Design}
 \label{sec:study_design}
 
-This section explains the within-subject design, the alternating prototype
-order, and the reasoning behind these choices.
-
-% Within-subject design, alternating prototype order, rationale
-
+As mentioned above, the study is conducted using the tool Useberry. This enabled easy recruitment, as the tool provides a stable platform for unmoderated tests of Figma prototypes configured with a mobile viewport of 390×800 px, along with complementary questions and questionnaires. The participants were first guided through the Informed Consent Form (see Appendix~\ref{appendix_d}). After they agreed to participate in the survey, they were asked about their demographics, including whether they are a customer of the HYPO NOE and a user of their mobile banking application. After that, participants completed the same six tasks for both prototypes (baseline and redesign). The prototypes alongside their respective tasks, open-ended questions, and questionnaires were created inside Useberry blocks, which ensured that approximately half of the participants could be exposed to the baseline prototype first, while the other half experienced the redesign first. This was done to counteract any possible order bias.
 
 \section{Tasks and Procedure}
 \label{sec:tasks_procedure}
 
-This section lists the banking tasks participants completed and describes the
-step-by-step procedure.
+There were six tasks that have been formulated to cover a broad spectrum of the chosen views (see Table~\ref{tab:selected-screens}). In designing these six tasks, great care was taken to avoid redundancy by combining tasks that are typically performed on the same view or part of the same user flow. The first task covers checking account balances, the number one identified feature that was found by \cite{BankCustomersCementing}. This task is combined with the user flow of reviewing a transaction:
 
-% Banking tasks: check balance, review transactions, mock transfer Step-by-step
-% procedure for each participant
+\begin{quote}
+\itshape
+You noticed a €5 charge from Amazon on March 11 on your checking account (Girokonto) AT00 0000 0000 0000 0000. Open the transaction to view its details.
+\end{quote}
 
+The second task is designed to cover checking the state of the connected debit or credit cards to the account:
+
+\begin{quote}
+\itshape
+You want to confirm when your debit card ending in 8420 expires.
+\end{quote}
+
+The third task is selected to cover accessing account statements, a feature identified as relevant by 39.6\% of users \parencite{BankCustomersCementing}:
+
+\begin{quote}
+\itshape
+You need to retrieve your bank statement "Kontoauszug Nr. 2\_2026 zu Konto AT00 0000 0000 000 0000".
+\end{quote}
+
+The fourth task is selected to cover reaching out to the local banking branch through their official telephone number:
+
+\begin{quote}
+\itshape
+You need to call your bank branch office (Betreuung Filiale) at +43 5 90910-5825. Locate the contact number in the banking app and initiate the call.
+\end{quote}
+
+The fifth task is related to accessing the privacy policy:
+
+\begin{quote}
+\itshape
+You need to read the privacy policy (Datenschutz) for your bank account. Locate the link to the privacy policy document in the banking app.
+\end{quote}
+
+The last task is related to accessing the ATM locator feature:
+
+\begin{quote}
+\itshape
+You need to find an ATM near you using the ATM locator. Locate and click on the ATM locator feature in the banking app.
+\end{quote}
+
+Together, these six tasks cover a large portion of both of the prototype’s main views and user flows. This ensures that the participants have a good understanding of both application prototypes to more accurately answer the following questionnaires.
 
 \section{Instruments (SUS, UEQ-S, Open-Ended Questions)}
 \label{sec:instruments}
+After each prototype exposure, the participants were faced with the SUS and UEQ-S questionnaires, as well as an open-ended question regarding the interacted-with prototype.
 
-This section presents the post-prototype questionnaires and qualitative
-instruments used.
+\paragraph*{System Usability Scale (SUS)}
+The SUS is a widely adopted 10-item questionnaire that provides a quick and reliable measure of perceived usability \parencite{brooke1996sus}. Participants rate their agreement with statements on a 5-point Likert scale, yielding a composite score from 0 to 100.
 
-% Post-prototype SUS and UEQ-Short questionnaires Qualitative/open-ended
-% questions, comparative questions at end
+\paragraph*{User Experience Questionnaire Short (UEQ-S)}
+The UEQ-S is a condensed form of the original UEQ, consisting of eight semantic differential items rated on a 7-point scale from -3 to +3. It measures both pragmatic quality (4 items) and hedonic quality (4 items), aligning with the theoretical framework discussed in Section~\ref{sec:usability_ux} \parencite{schreppConstructionBenchmarkUser2017}.
 
+\medskip
+\noindent\textit{Note.} Due to an oversight during survey implementation, the administered instrument contained only seven of the eight standard item pairs. The item pair \textit{usual–leading edge} was inadvertently omitted, as the survey design relied on an incomplete figure from a secondary source. Following consultation with the thesis supervisor, this missing item was assigned a neutral value (0) for all participants during analysis. In the official Excel calculation sheet, this corresponds to a value of 4 on the UEQ-S scale. This approach preserves the validity of comparative findings as both prototypes were evaluated under identical conditions. The full implications are discussed in Section~\ref{sec:limitations}.
 
-\section{Data Analysis}
-\label{sec:data_analysis}
-
-This section describes the quantitative and qualitative analysis methods applied
-to the collected data.
-
-% Quantitative: descriptive stats, paired comparison (e.g., Wilcoxon)
-% Qualitative: thematic analysis of open-ended responses
+\paragraph*{Open-Ended Questions}
+The open-ended questions are formulated with the wording of the SUS and UEQ-S in mind to minimize any possible overlap in gathered information. To identify the participant's biggest pain point, the question is designed to include an extreme. The question is as follows:
+\begin{quote}
+\itshape
+If you could change one thing to make this app faster or more pleasant to use, what would it be and why?
+\end{quote}
+At the very end of the survey, there is a question about the participant's preference between the two prototypes:
+\begin{quote}
+\itshape
+Which of the two app versions did you prefer overall, and why?
+\end{quote}
+The final question is included to give the participants an ultimatum. This should encourage them to reflect on the general experience of both prototypes and justify a preference.

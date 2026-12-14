@@ -1,139 +1,97 @@
 \chapter{Theoretical Background}
 \label{ch:background}
 
-This chapter presents the theoretical basics and related works that underpin
-the thesis.
+This chapter introduces the theoretical background for evaluating and redesigning the HYPO NOE mobile banking application. It begins by defining usability and user experience. Then, it lists current challenges in the domain of banking application designs. The chapter ends with a summary of accessibility requirements under EU law and the evaluation frameworks used in this thesis.
 
 \section{Usability and User Experience}
 \label{sec:usability_ux}
 
-This section defines key concepts of usability and user experience, including
-hedonic quality and aesthetics.
+A central construct of designing and evaluating digital, interactive interfaces is usability and user experience (UX). Here, usability traditionally focuses on pure functional effectiveness, while UX covers the entire user's perception and emotional feeling during an interaction with a system. For the domain of the HYPO NOE app, which is mobile banking, both aspects are equally important in the sense that users must not only be able to complete their tasks quickly and effortlessly, but also be able to find the experience trustworthy and engaging \parencite{komandlaTransformingFinancialInteractions2024, ubamUserInterfaceUser2021}.
 
-\subsection{Defining Usability}
-\label{subsec:defining_usability}
+To evaluate the quality of a mobile banking application, it is important to first explain a clear definition of usability. Defining usability in this context is relatively straightforward, as there is a widely adopted definition from the international standard ISO 9241-11(:2018).
 
-This subsection covers the ISO~9241-11 definition of usability and Nielsen's
-10 Usability Heuristics for User Interface Design.
+Defining usability in the scope of a mobile banking application is rather simple in the sense that there is a widely adopted definition of usability, which is provided by the international standard ISO 9241-11(:2018).  
+This standard describes usability as the extent to which a product can be used by specified users to achieve specified goals with \textit{effectiveness}, \textit{efficiency}, and \textit{satisfaction} in a specified use case \parencite{ISO9241-11:2018}. These three ISO-predefined dimensions provide a good structure for evaluating whether or not a system supports its users in accomplishing their intended goals or tasks.
 
-% ISO 9241-11 definition, Nielsen's usability attributes, etc.
-
-
-\subsection{Hedonic Quality and Aesthetics in UX}
-\label{subsec:hedonic_quality}
-
-This subsection discusses Hassenzahl's model of pragmatic versus hedonic quality
-and the role of aesthetics in user experience.
-
-% Hassenzahl's model, pragmatic vs. hedonic quality Bollini (2017): beauty of an
-% interface influences user engagement Emotional and cultural aspects of design
-
+Beyond purely functional usability, user experience (UX) recognizes that human-computer interaction with a digital system is also shaped by subjective, emotional, and aesthetic dimensions. Marc Hassenzahl's model distinguishes between \textit{pragmatic quality} and \textit{hedonic quality}. Here, pragmatic quality is closely related to traditional usability in the sense that it captures the perceived ease with which a system can support its current user. Hedonic quality, on the other hand, focuses on the extent to which the system appeals to the users' psychological needs, including stimulation, identification, and evocation \parencite{hassenzahlThingUnderstandingRelationship2003}. This distinction is especially relevant in large-scale, consumer-facing systems or applications like mobile banking apps, where both functional effectiveness and emotional engagement largely determine a user's satisfaction with the system. Research shows that users consider both pragmatic qualities and hedonic qualities as reasons to switch banks \parencite{BankCustomersCementing}.
 
 \section{Mobile Banking UX}
 \label{sec:mobile_banking_ux}
 
-This section reviews the current state and known usability challenges of mobile
-banking interfaces.
+The current state of mobile banking systems or applications reflects a big shift in how banks run the relationship between them and their customers. Early examples of customer-facing mobile banking interfaces were largely confined to simple balance viewing and transaction histories. As time went on, the increasing adoption of performant smartphones pressured banks to invest in purpose-made mobile applications. Features like biometric authentication, push notifications, and self-service amenities quickly became standard expectations for most users \parencite{komandlaTransformingFinancialInteractions2024}. This shift is further demonstrated by the fast decline of physical bank locations in the euro area between 2008 and 2024, which is mostly due to the increasing digitalization of banking services \parencite{bankEUStructuralFinancial2025}.
 
-\subsection{Current State of Mobile Banking Interfaces}
-\label{subsec:mobile_banking_state}
+Despite the aforementioned progress of digital banking interfaces, many of these mobile banking applications experience usability shortcomings that affect user satisfaction and task completion \parencite{anaghashindeUsabilityMobileBanking2023, ubamUserInterfaceUser2021, komandlaTransformingFinancialInteractions2024, desirajuCustomerPerceptionsOpen2024}. Research outlines that inconsistent labeling, large navigation depth, and the lack of clear feedback are among the most frequently occurring usability problems in mobile banking apps \parencite{anaghashindeUsabilityMobileBanking2023}. This observation aligns with the concept of universal design: designing for the least experienced user will result in interfaces with clearer structures and a generally lower cognitive load \parencite{perssonUniversalDesignInclusive2015}.
 
-This subsection provides an overview of how banking app interfaces currently are
-and have evolved over the years.
+Compliance-related topics like security mechanisms are a further challenge for the sector of mobile banking interfaces. Imposed regulations like two-factor authentication and frequent session timeouts can feel tedious to users who want quick access to their routine information \parencite{komandlaTransformingFinancialInteractions2024}. The fact that almost all current phones have biometric authentication methods has counteracted this shortcoming, but the implementation quality and fallback mechanisms are still a possible point of frustration.
 
-% Overview of how banking apps have evolved Komandla (2024), Desiraju et al.
-% (2024)
-
-
-\subsection{Usability Challenges in Banking Apps}
-\label{subsec:banking_usability_challenges}
-
-This subsection summarises known usability challenges in banking apps across
-different user groups.
-
-% Shinde (2023): usability of mobile banking apps Ubam et al. (2021): UI/UX for
-% specific user groups (e.g., senior citizens)
-
+Beyond functional or regulatory qualities, the visual design of a mobile banking application plays a huge role in the way users perceive usability. The aesthetic quality of a digital user interface directly influences the user experience, independent of the system's functional performance \parencite{bolliniBeautifulInterfacesUser2017}. Design attributes such as color, typography, layout, and icon usage directly influence user motivation and perceived trustworthiness of the application \parencite{chengImpactUserInterface2025}.
 
 \section{Cross-Domain Design Principles}
 \label{sec:cross_domain}
 
-This section explores design principles from the automotive domain and their
-potential use-cases in mobile banking.
+Design principles are not confined to a singular product domain. Some of the most efficient usability concepts come from fields where the consequences of poor user interface design are immediate and serious. This section explores the automotive industry and how its distraction-free design principles could be translated to the context of mobile banking.
 
-\subsection{Lessons from Automotive User Interfaces}
-\label{subsec:automotive_ui}
+Automotive user interfaces are a well-studied domain in applied Human-Computer Interaction research due to the serious consequences a poor design can have in this domain. Three main principles are considered best practice for in-vehicle UI designs: \textit{minimalism}, \textit{intuitiveness}, and \textit{distraction minimization} \parencite{meixnerAutomotiveUserInterfaces2017}. The connection between automotive and mobile banking UI may not be immediately obvious, but they show clear similarities. Figures~\ref{fig:tesla_minimal}--\ref{fig:rivian_consolidated} show how leading car brands implement the three core principles that have been identified by \textcite{meixnerAutomotiveUserInterfaces2017}.
 
-This subsection reviews automotive UI design principles such as minimalism,
-intuitiveness, and distraction minimisation.
+Tesla's full-screen park screen (Figure~\ref{fig:tesla_minimal}) implements minimalism. It dedicates the entire display to a single contextual state of the car and shows relevant information. BMW's Neue Klasse iDrive X (Figure~\ref{fig:bmw_intuitive}) demonstrates intuitiveness through large, tile-based input fields. The interface features clear icons and a persistent lower bar for accessing primary functions like the climate control without the need for any menu navigation. Rivian's Off-Road mode (Figure~\ref{fig:rivian_consolidated}) shows distraction minimization through densely packed information. The screen shows a unified and glanceable display with tire pressures, pitch/roll angles, and terrain data.
 
-% Meixner \& Müller (2017): balancing safety with usability in cars Minimalistic
-% and intuitive design, voice control, distraction minimisation
+The principle of minimalism correlates with navigational complexity problems in mobile banking. Intuitiveness translates into the degree to which a user can operate an application without prior instruction, achieved through consistent design and predictable behavior \parencite{meixnerAutomotiveUserInterfaces2017, 10UsabilityHeuristics}. The automotive principle of distraction minimization becomes \textit{task flow efficiency} in mobile banking.
 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Thesis/Figures/tesla_park_minimal.png}
+    \caption[Tesla minimal full screen park UI]{Tesla Model 3 full-screen park view. \parencite{whichcarTeslaModel3Review2024}}
+    \label{fig:tesla_minimal}
+\end{figure}
 
-\subsection{Transferability to Mobile Banking}
-\label{subsec:transferability}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Thesis/Figures/bmw_neue_klasse_tiles.jpg}
+    \caption[BMW iDrive X intuitive tile interface]{BMW Neue Klasse iDrive X with large, clearly labeled tiles. \parencite{t3BMWiDrive2024}}
+    \label{fig:bmw_intuitive}
+\end{figure}
 
-This subsection discusses how principles of quick and intuitive interaction from
-automotive UI can be applied to mobile banking design.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Thesis/Figures/rivian_offroad.png}
+    \caption[Rivian off road mode consolidated display]{Rivian R1T Off-Road mode. \parencite{electrekRivianUpdate2023}}
+    \label{fig:rivian_consolidated}
+\end{figure}
 
-% How principles from automotive UI (quick, intuitive interaction) can inform
-% mobile banking design
-
+\newpage
 
 \section{Accessibility in Digital Services}
 \label{sec:accessibility}
 
-This section covers the regulatory and practical aspects of accessibility in
-digital services, with a focus on banking.
+Accessibility in digital interfaces refers to the degree to which said interface can be used by people across the full spectrum of possible impairments. In the context of mobile banking applications, accessibility is increasingly becoming a legal obligation.
 
-\subsection{The European Accessibility Act (EAA)}
-\label{subsec:eaa}
+The European Accessibility Act (EAA), established through Directive (EU) 2019/882 and mandatory since June 28, 2025, represents a significant regulatory framework for digital products and services across EU member states \parencite{DirectiveEU20192019}. This directive mandates that banking services meet defined accessibility requirements.
 
-This subsection outlines the scope, requirements, and timeline of the European
-Accessibility Act.
+The EAA imposes functional requirements rather than prescribing specific technical implementations. Digital services have to be perceivable, operable, understandable, and robust for users with disabilities. For mobile banking applications, the EAA defines requirements across multiple impairment categories. These include the support for visual, cognitive, and motor impairments \parencite{DirectiveEU20192019}.
 
-% Directive (EU) 2019/882 Scope, requirements, and timeline (28 June 2025)
-
-
-\subsection{Accessibility Requirements for Banking Apps}
-\label{subsec:banking_accessibility}
-
-This subsection discusses what the EAA means specifically for banking app
-interfaces and different user impairment types.
-
-% What the EAA means for banking apps specifically Visual, auditory, cognitive
-% impairment considerations
-
+It is worth mentioning that purely technical requirements, such as screen reader compatibility and alternative texts, fall outside the scope of this thesis.
 
 \section{Evaluation Frameworks}
 \label{sec:evaluation_frameworks}
 
-This section describes the evaluation methods used in this thesis.
+The evaluation methodology for this thesis requires some theoretical introduction of established instruments from the HCI and usability research literature.
 
 \subsection{Nielsen's 10 Usability Heuristics}
 \label{subsec:nielsen_heuristics}
 
-This subsection presents Nielsen's 10 heuristics and their application in
-heuristic evaluations.
-
-% Description of the 10 heuristics and their application in heuristic evaluation
-
+The Nielsen Norman Group (NN/g) offers a practical set of heuristics for evaluating a user interface design \parencite{10UsabilityHeuristics}. In the context of this thesis, these heuristics will be the main framework to evaluate the current state of the HYPO NOE mobile banking application, with full descriptions provided in the appendix.
 
 \subsection{System Usability Scale (SUS)}
 \label{subsec:sus}
 
-This subsection explains the SUS instrument, its scoring, interpretation, and
-benchmarks.
+The System Usability Scale (SUS) is a standardized questionnaire consisting of ten items to measure the perceived usability of a system \parencite{brooke1996sus}. Scores range from 0 to 100, with a score of 68 being widely considered the industry standard and scores above 80.3 indicating good usability \parencite{bangorEmpiricalEvaluationSystem2008, sauroPracticalGuideSystem2011, sauroQuantifyingUserExperience2012}. Within this thesis, the System Usability Scale will be used to provide a quantitative measure of perceived usability.
 
-% Brooke (1996), scoring, interpretation, benchmarks
-
-
-\subsection{User Experience Questionnaire -- Short (UEQ-S)}
+\subsection{User Experience Questionnaire Short (UEQ-S)}
 \label{subsec:ueq_s}
 
-This subsection describes the UEQ-Short instrument and its pragmatic and hedonic
-quality scales.
+The User Experience Questionnaire Short (UEQ-S) is a condensed instrument for measuring user experience across pragmatic and hedonic qualities. It consists of eight items \parencite{schreppConstructionBenchmarkUser2017} and closely maps to the theoretical distinction introduced by Hassenzahl. This makes it a suitable evaluation instrument for the underlying thesis.
 
-% Schrepp et al. (2017): construction and benchmark Pragmatic and hedonic
-% quality scales
+\section{Summary}
+\label{sec:background_summary}
+
+This chapter established the theoretical background needed for the underlying study. Usability was defined through ISO 9241-11 (effectiveness, efficiency, satisfaction). User experience, on the other hand, consists of the broader hedonic qualities like aesthetics and emotional engagement. Mobile banking interfaces were found to generally suffer from inconsistent navigation and unclear feedback. The EAA mandates inclusive design with accessible, operable, understandable, and robust interfaces. Nielsen's heuristics, the System Usability Scale, and the User Experience Questionnaire Short were explained as tools to both evaluate the existing application and to compare it to the proposed redesign.

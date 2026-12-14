@@ -1,45 +1,336 @@
 \chapter*{Appendices}
 \setcounter{section}{0}
-
+ 
 \addcontentsline{toc}{chapter}{Appendices}
 \renewcommand{\thesection}{\Alph{section}}
-
-\section{Heuristic Evaluation Protocol \& Detailed Findings}
-\label{appendix_a}
-
-% Full heuristic evaluation protocol and detailed findings table
-% here.
-
-
-\newpage
-
+ 
 \section{Figma Prototype Screenshots}
 \label{appendix_b}
+ 
+\subsection{Baseline Prototype}
+\label{app:baseline}
+ 
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[height=0.75\textheight,keepaspectratio]{Figures/internetbanking.hyponoe.at/banking/banking_extensions}
+        \caption{Baseline: \texttt{/banking/extensions}}
+        \label{fig:baseline-extensions}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[height=0.75\textheight,keepaspectratio]{Figures/internetbanking.hyponoe.at/banking/banking_finanzuebersicht}
+        \caption{Baseline: \texttt{/banking/finanzuebersicht}}
+        \label{fig:baseline-finanzuebersicht}
+    \end{minipage}
+\end{figure}
+ 
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[height=0.75\textheight,keepaspectratio]{Figures/internetbanking.hyponoe.at/banking/banking_girokonto}
+        \caption{Baseline: \texttt{/banking/girokonto}}
+        \label{fig:baseline-girokonto}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[height=0.75\textheight,keepaspectratio]{Figures/internetbanking.hyponoe.at/banking/banking_sparkonto_1}
+        \caption{Baseline: \texttt{/banking/sparkonto} (1/2)}
+        \label{fig:baseline-sparkonto-1}
+    \end{minipage}
+\end{figure}
+ 
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[height=0.75\textheight,keepaspectratio]{Figures/internetbanking.hyponoe.at/banking/banking_sparkonto_2}
+        \caption{Baseline: \texttt{/banking/sparkonto} (2/2)}
+        \label{fig:baseline-sparkonto-2}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[height=0.75\textheight,keepaspectratio]{Figures/internetbanking.hyponoe.at/banking/banking_neuerauftrag}
+        \caption{Baseline: \texttt{/banking/neuerauftrag}}
+        \label{fig:baseline-neuerauftrag}
+    \end{minipage}
+\end{figure}
+ 
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[height=0.75\textheight,keepaspectratio]{Figures/internetbanking.hyponoe.at/banking/banking_schliessfach}
+        \caption{Baseline: \texttt{/banking/schliessfach}}
+        \label{fig:baseline-schliessfach}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[height=0.75\textheight,keepaspectratio]{Figures/internetbanking.hyponoe.at/banking/banking_dashboard}
+        \caption{Baseline: \texttt{/banking/dashboard}}
+        \label{fig:baseline-dashboard}
+    \end{minipage}
+\end{figure}
+ 
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[height=0.75\textheight,keepaspectratio]{Figures/internetbanking.hyponoe.at/banking/banking_mitteilungen}
+        \caption{Baseline: \texttt{/banking/mitteilungen}}
+        \label{fig:baseline-mitteilungen}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[height=0.75\textheight,keepaspectratio]{Figures/internetbanking.hyponoe.at/banking/banking_bezahlverfahren}
+        \caption{Baseline: \texttt{/banking/bezahlverfahren}}
+        \label{fig:baseline-bezahlverfahren}
+    \end{minipage}
+\end{figure}
+ 
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth,keepaspectratio]{Figures/internetbanking.hyponoe.at/quickcheck/quickcheck_finanzuebersicht}
+        \caption{Baseline: \texttt{/quickcheck/finanzuebersicht}}
+        \label{fig:baseline-qc-finanzuebersicht}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth,keepaspectratio]{Figures/internetbanking.hyponoe.at/quickcheck/quickcheck_girokonto}
+        \caption{Baseline: \texttt{/quickcheck/girokonto}}
+        \label{fig:baseline-qc-girokonto}
+    \end{minipage}
+\end{figure}
+ 
+\begin{figure}[H]
+    \centering
+    \includegraphics
+    {Thesis/Figures/internetbanking.hyponoe.at/form_collapsed.png}
+    \caption{Baseline: \texttt{Navigation Form}}
+    \label{fig:baseline-navigation-form}
+\end{figure}
 
-% Screenshots of the baseline and redesigned Figma prototypes. Organised
-% by screen/flow (e.g., home, transactions, transfer).
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=0.8\textheight,keepaspectratio]
+    {Thesis/Figures/internetbanking.hyponoe.at/transaction_modal.png}
+    \caption{Baseline: \texttt{Transaction Modal}}
+    \label{fig:baseline-transaction-modal}
+\end{figure}
+ 
+\subsection{Redesigned Prototype}
+\label{app:redesign}
+ 
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[height=0.75\textheight,keepaspectratio]{Thesis/Figures/Redesign/Homescreen.png}
+        \caption{Redesign: \texttt{Homescreen}}
+        \label{fig:redesign-homescreen}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[height=0.75\textheight,keepaspectratio]{Thesis/Figures/Redesign/Konten.png}
+        \caption{Redesign: \texttt{Konten Overview}}
+        \label{fig:redesign-konten}
+    \end{minipage}
+\end{figure}
+ 
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[height=0.75\textheight,keepaspectratio]{Thesis/Figures/Redesign/Kontouebersicht-Girokonto.png}
+        \caption{Redesign: \texttt{Kontoübersicht Girokonto}}
+        \label{fig:redesign-girokonto}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[height=0.75\textheight,keepaspectratio]{Thesis/Figures/Redesign/Kontouebersicht-Sparkonto_1.png}
+        \caption{Redesign: \texttt{Kontoübersicht Sparkonto (1/2)}}
+        \label{fig:redesign-sparkonto-1}
+    \end{minipage}
+\end{figure}
+ 
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[height=0.75\textheight,keepaspectratio]{Thesis/Figures/Redesign/Kontouebersicht-Sparkonto_2.png}
+        \caption{Redesign: \texttt{Kontoübersicht Sparkonto (2/2)}}
+        \label{fig:redesign-sparkonto-2}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[height=0.75\textheight,keepaspectratio]{Thesis/Figures/Redesign/Transaction_Info.png}
+        \caption{Redesign: \texttt{Transaction Info Modal}}
+        \label{fig:redesign-transaction-info}
+    \end{minipage}
+\end{figure}
+ 
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[height=0.75\textheight,keepaspectratio]{Thesis/Figures/Redesign/Geld_senden.png}
+        \caption{Redesign: \texttt{Geld senden}}
+        \label{fig:redesign-geld-senden}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[height=0.75\textheight,keepaspectratio]{Thesis/Figures/Redesign/Karten.png}
+        \caption{Redesign: \texttt{Karten Overview}}
+        \label{fig:redesign-karten}
+    \end{minipage}
+\end{figure}
+ 
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[height=0.75\textheight,keepaspectratio]{Thesis/Figures/Redesign/Karten_Detail_1.png}
+        \caption{Redesign: \texttt{Karten Detail}}
+        \label{fig:redesign-karten-detail}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[height=0.75\textheight,keepaspectratio]{Thesis/Figures/Redesign/Service.png}
+        \caption{Redesign: \texttt{Service}}
+        \label{fig:redesign-service}
+    \end{minipage}
+\end{figure}
+ 
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=0.75\textheight,keepaspectratio]{Thesis/Figures/Redesign/Profil.png}
+    \caption{Redesign: \texttt{Profil}}
+    \label{fig:redesign-profil}
+\end{figure}
 
-
-\newpage
-
-\section{Questionnaire}
+\section{Evaluation Instruments}
 \label{appendix_c}
 
-% Includes the full questionnaire: SUS items, UEQ-S items, demographic questions,
-% and open-ended questions.
+\subsection{Nielsen's 10 Usability Heuristics}
+\label{app:nielsen}
+\begin{table}[H]
+\centering
+\caption{Nielsen's 10 Usability Heuristics with full descriptions \cite{10UsabilityHeuristics}}
+\label{tab:nielsen_full}
+\begin{tabular}{@{}cp{12cm}@{}}
+\hline
+\textbf{No.} & \textbf{Description} \\
+\hline
+1 & \textbf{Visibility of System Status:} The design should always keep users informed about what is going on, through appropriate feedback within a reasonable amount of time. \\[0.3cm]
+2 & \textbf{Match Between System and the Real World:} The design should speak the users' language and follow real-world conventions, making information appear in a natural and logical order. \\[0.3cm]
+3 & \textbf{User Control and Freedom:} Users often perform actions by mistake and need a clearly marked emergency exit to leave the unwanted state without having to go through an extended process. \\[0.3cm]
+4 & \textbf{Consistency and Standards:} Users should not have to wonder whether different words, situations, or actions mean the same thing. Follow platform and industry conventions. \\[0.3cm]
+5 & \textbf{Error Prevention:} Good error messages are important, but the best designs carefully prevent problems from occurring in the first place. \\[0.3cm]
+6 & \textbf{Recognition Rather Than Recall:} Minimize the user's memory load by making elements, actions, and options visible. The user should not have to remember information from one part of the interface to another. \\[0.3cm]
+7 & \textbf{Flexibility and Efficiency of Use:} Shortcuts — hidden from novice users — may speed up the interaction for the expert user, allowing the design to cater to both inexperienced and experienced users. \\[0.3cm]
+8 & \textbf{Aesthetic and Minimalist Design:} Interfaces should not contain irrelevant or rarely needed information. Every extra unit of information competes with relevant information and diminishes its relative visibility. \\[0.3cm]
+9 & \textbf{Help Users Recognize, Diagnose, and Recover from Errors:} Error messages should be expressed in plain language, precisely indicate the problem, and constructively suggest a solution. \\[0.3cm]
+10 & \textbf{Help and Documentation:} It is best if the system does not need any additional explanation. However, it may be necessary to provide documentation to help users understand how to complete their tasks. \\
+\hline
+\end{tabular}
+\end{table}
 
+\subsection{Heuristic Evaluation Severity Rating Scale}
+\label{app:severity}
+\begin{table}[H]
+\centering
+\caption{Heuristic Evaluation Severity Rating Scale \parencite{10UsabilityHeuristics}}
+\label{tab:severity_full}
+\begin{tabular}{@{}cp{11cm}@{}}
+\hline
+\textbf{Rating} & \textbf{Description} \\
+\hline
+0 & Not a usability problem at all \\[0.2cm]
+1 & Cosmetic problem only --- fix if time permits, no immediate priority \\[0.2cm]
+2 & Minor usability problem --- fixing this should be given low priority \\[0.2cm]
+3 & Major usability problem --- important to fix, should be given high priority \\[0.2cm]
+4 & Usability catastrophe --- imperative to fix before release \\
+\hline
+\end{tabular}
+\end{table}
 
-\newpage
+\subsection{User Experience Questionnaire Short (UEQ-S)}
+\label{app:ueqs}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{Figures/The-short-version-UEQ-S.png}
+    \caption[UEQ-S questionnaire]{User Experience Questionnaire Short (UEQ-S) \parencite{schreppConstructionBenchmarkUser2017}. Note: This figure, sourced from ResearchGate, inadvertently omits the eighth item pair (\textit{usual–leading edge}). The complete UEQ-S contains eight items; see Section~\ref{sec:limitations} for discussion of the methodological implications.}
+\end{figure}
+
+\subsection{System Usability Scale (SUS)}
+\label{app:sus}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth, page=1]{Figures/SUS.pdf}
+    \caption[System Usability Scale (SUS)]{System Usability Scale (SUS); \cite{brooke1996sus}}
+\end{figure}
 
 \section{Informed Consent Form}
 \label{appendix_d}
 
-% Includes the informed consent form used for the study.
+\begin{center}
+    {\large Informed Redesign of the HYPO NOE Mobile Banking App}\\[0.2cm]
+    {\normalsize Evaluating Usability and User Experience through a Proposed User Interface Redesign}\\
+\end{center}
 
+\vspace{0.3cm}
+\noindent\rule{\textwidth}{0.4pt}
+\vspace{0.2cm}
 
-\newpage
+\noindent\small\textit{\textbf{Note on Form Design:} This informed consent form was developed in accordance with the ethical guidelines of the American Psychological Association \cite{june1EthicalPrinciplesPsychologists} and the data protection requirements of the General Data Protection Regulation \cite{RegulationEU20162016}. The initial draft was generated with the assistance of Claude (claude-sonnet-4-6, Anthropic, 2025) \cite{anthropic2025claude}, a large language model, and subsequently reviewed and adapted by the author to meet the specific requirements of this study.}
 
-\section{Raw Data \& Statistical Output}
-\label{appendix_e}
+\vspace{0.2cm}
+\noindent\rule{\textwidth}{0.4pt}
+\vspace{0.3cm}
 
-% Includes relevant raw data tables and statistical analysis output.
+\normalsize
+
+\textbf{Purpose of the Study}\\
+You are being invited to participate in a usability study conducted as part of a
+bachelor thesis at University of Applied Sciences St. Pölten. The study investigates the usability and user experience of two high-fidelity prototypes of the HYPO NOE mobile banking application: one replicating the current interface and one representing a proposed redesign. The goal is to evaluate whether the redesign produces measurable improvements in usability and user experience.\\[0.3cm]
+
+\textbf{What Participation Involves}\\
+If you agree to participate, you will be asked to:
+\begin{itemize}
+    \item Interact with two Figma prototypes of the HYPO NOE mobile banking app,
+    completing a set of predefined tasks
+    \item Complete two short standardized questionnaires (SUS and UEQ-S) after
+    interacting with each prototype
+    \item Answer a small number of open-ended questions about your experience
+\end{itemize}
+The session is expected to take approximately 15--20 minutes in total.\\[0.3cm]
+
+\textbf{Data Collection and Privacy}\\
+No personally identifiable information will be collected during this study. You will not be asked for your name, contact details, or any financial information. The prototypes are non-functional simulations and do not connect to any real banking system. Demographic information (e.g. age group, frequency of mobile banking use) may be collected anonymously for contextual analysis. All data will be stored securely, processed solely for the purposes of this thesis, and handled in accordance with the General Data Protection Regulation (GDPR)
+\cite{RegulationEU20162016}.\\[0.3cm]
+
+\textbf{Voluntary Participation and Right to Withdraw}\\
+Your participation is entirely voluntary. You may withdraw at any time during the session without providing a reason and without any consequences. Data collected up to the point of withdrawal will be discarded upon request.\\[0.3cm]
+
+\textbf{Risks and Benefits}\\
+There are no known risks associated with participation in this study. The tasks
+involve interacting with a simulated mobile application and completing short
+questionnaires. You will not be required to provide any real personal or financial data. There is no direct benefit to participants, but your contribution will support research into more usable mobile banking interfaces.\\[0.3cm]
+
+\textbf{Declaration of Consent}\\
+By clicking "I agree with the terms", you confirm that you have read and understood the information above and voluntarily agree to participate in this study. You understand that you may withdraw at any time without consequence, and that anonymized data collected during the session may be used for academic research purposes.

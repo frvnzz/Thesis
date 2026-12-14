@@ -1,40 +1,288 @@
 \chapter{Results}
 \label{ch:results}
 
-This chapter presents the quantitative and qualitative findings from the
-comparative user study.
+The Useberry export was first transformed into a cleaned analysis dataset, where participants who had dropped off the survey were excluded. This preparation step did not change any recorded participant data. It only provides a clear dataset for further analysis.
 
-\section{Participant Demographics}
-\label{sec:demographics}
+\begin{table}[H]
+    \centering
+    \caption{Sample flow from raw export to final analysis sample.}
+    \label{tab:sample_flow}
+    \begin{tabular}{lrr}
+        \toprule
+        \textbf{Sample flow}                  & \textbf{n} & \textbf{\%} \\
+        \midrule
+        Total sessions in export              & 47         & 100.0       \\
+        Completed sessions (overall SUCCESS)  & 20         & 42.6        \\
+        Excluded for quantitative comparisons & 27         & 57.4        \\
+        Final analysis sample                 & 20         & 42.6        \\
+        \bottomrule
+    \end{tabular}
+\end{table}
 
-This section summarises the demographic characteristics of the study
-participants.
+The final analysis sample consisted of $n=20$ participants. The gender, age
+group, being a prior HYPO NOE customer, and country of residence can be seen in Table~\ref{tab:demographics_summary}
 
-% Age, gender, banking app experience, etc.
+\begin{table}[H]
+    \centering
+    \caption{Demographic distribution of the final analysis sample.}
+    \label{tab:demographics_summary}
+    \begin{tabular}{lrr}
+        \toprule
+        \textbf{Demographic variable} & \textbf{Category} & \textbf{n (\%)} \\
+        \midrule
+        Gender                        & Female            & 8 (40)        \\
+        Gender                        & Male              & 12 (60)       \\
+        \midrule
+        Age group                     & 18 to 24          & 9 (45)        \\
+        Age group                     & 25 to 34          & 5 (25)        \\
+        Age group                     & 45 to 54          & 4 (20)        \\
+        Age group                     & 55 to 64          & 2 (10)        \\
+        \midrule
+        HYPO NOE customer/user        & Yes               & 6 (30)        \\
+        HYPO NOE customer/user        & No                & 14 (70)       \\
+        \midrule
+        Residence country             & Austria           & 19 (95)       \\
+        Residence country             & Germany           & 1 (5)         \\
+        \bottomrule
+    \end{tabular}
+\end{table}
 
 
 \section{SUS Scores: Baseline vs.\ Redesign}
 \label{sec:sus_results}
 
-This section reports and compares the System Usability Scale scores for both
-prototypes.
+This section reports and compares the System Usability Scale (SUS) scores for
+both prototypes, as shown in Table~\ref{tab:sus_compare_summary}. The Redesign prototype achieved a clearly higher SUS mean score than the Baseline prototype. This indicates substantially better perceived usability for the Redesign prototype.
 
-% Answers RQ4 Descriptive statistics, comparison, statistical test results
+\begin{table}[H]
+    \centering
+    \caption{SUS comparison between Baseline and Redesign prototypes.}
+    \label{tab:sus_compare_summary}
+    \begin{tabular}{lcccc}
+        \toprule
+        \textbf{Condition} & \textbf{Mean} & \textbf{SD} & \textbf{N} & \textbf{95\% CI} \\
+        \midrule
+        Baseline prototype & 47.62 & 20.58 & 20 & [38.61, 56.64] \\
+        Redesign prototype & 79.88 & 17.06 & 20 & [72.40, 87.35] \\
+        Mean difference (Redesign $-$ Baseline) & 32.25 & 26.03 & 20 & [20.84, 43.66] \\
+        \bottomrule
+    \end{tabular}
+\end{table}
 
+The results are visualized in Figure~\ref{fig:sus_box_plot}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Thesis/Figures/Results/SUS_Box_Plot.png}
+    \caption[SUS comparison]{SUS comparison between Baseline and Redesign prototypes. The blue bars represent the Baseline, the red bars the Redesign. Higher is better.}
+    \label{fig:sus_box_plot}
+\end{figure}
 
 \section{UEQ-S Scores: Baseline vs.\ Redesign}
 \label{sec:ueq_results}
 
-This section reports and compares the UEQ-Short scores for the pragmatic and
-hedonic quality scales.
+Overall, the mean UEQ-S level increased from 3.77 (\textit{SD} = 0.94,
+95\% CI [3.36, 4.18]) for the Baseline prototype to 4.83 (\textit{SD} = 0.63, 95\% CI [4.55, 5.10]) for the Redesign. 
+For Pragmatic Quality, the mean increased from 3.84
+(\textit{SD} = 0.93, 95\% CI [3.43, 4.24]) to 5.14 (\textit{SD} = 0.46,
+95\% CI [4.93, 5.34]).
+For Hedonic Quality, the mean increased from 3.70
+(\textit{SD} = 1.15, 95\% CI [3.20, 4.20]) to 4.51 (\textit{SD} = 0.99,
+95\% CI [4.08, 4.94]).
 
-% Answers RQ5 Pragmatic and hedonic quality scales, comparison
+This is visualized in the Figure~\ref{fig:ueqs_compare_summary}.
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Figures/Results/Scale_Means.png}
+    \caption[UEQ-S comparison]{UEQ-S comparison between Baseline and Redesign prototypes. The blue bars represent the Baseline, the red bars the Redesign. Higher is better.}
+    \label{fig:ueqs_compare_summary}
+\end{figure}
 
-\section{Qualitative Feedback}
-\label{sec:qualitative_feedback}
+\subsection{Inferential Statistics}
+\label{subsec:inferential_statistics}
 
-This section presents the key topics and notable comments from the open-ended
-participant responses.
+To see if the redesign differed significantly from the baseline, paired-samples T-Tests were conducted on the questionnaire scores. The results can be seen in Table~\ref{tab:ttest_results}.
 
-% Themes from open-ended responses, notable participant comments
+\begin{table}[H]
+    \centering
+    \caption{Paired-samples T-Test results comparing Baseline and Redesign with $\alpha = 0.05$.}
+    \label{tab:ttest_results}
+    \begin{tabular}{lcc}
+        \toprule
+        \textbf{Measure} & \textbf{p-value} & \textbf{Result} \\
+        \midrule
+        UEQ-S Overall & .0002 & Significant Difference \\
+        Pragmatic Quality & .0000 & Significant Difference \\
+        Hedonic Quality & .0213 & Significant Difference \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Benchmark Results}
+
+The UEQ-S has defined benchmarks that map the achieved score to a human-readable rating. The benchmark results for the baseline prototype can be seen in Figure~\ref{fig:ueqs-baseline}, while the redesign prototype benchmark result is shown in Figure~\ref{fig:ueqs-redesign}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{Thesis/Figures/Results/UEQ-S_Baseline_Benchmark.png}
+    \caption{UEQ-S benchmark results for the baseline prototype}
+    \label{fig:ueqs-baseline}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{Thesis/Figures/Results/UEQ-S_Redesign_Benchmark.png}
+    \caption{UEQ-S benchmark results for the redesigned prototype}
+    \label{fig:ueqs-redesign}
+\end{figure}
+
+\section{Task Completion Time}
+
+This section compares task times between the Baseline and Redesign
+prototypes across the six study tasks. Task time was measured in milliseconds and analyzed for completed task attempts (\texttt{PASS}) in the final sample ($n=20$) as seen in Table~\ref{tab:task_time_summary}. The results are visualized in Figure~\ref{fig:task_times}.
+
+\begin{table}[H]
+    \centering
+    \caption{Task completion times in seconds for completed attempts only (\texttt{PASS}).}
+    \label{tab:task_time_summary}
+    \small
+    \begin{tabular}{llrrrrr}
+        \toprule
+        \textbf{Task} & \textbf{Prototype} & \textbf{n} & \textbf{Mean (s)} & \textbf{Median (s)} & \textbf{SD (s)} & \textbf{IQR (s)} \\
+        \midrule
+        Task 1 (Transaction Details) & Baseline & 19 & 78.53 & 39.49 & 108.83 & 46.94 \\
+                                      & Redesign & 20 & 17.99 & 11.66 & 16.11 & 23.25 \\
+        Task 2 (Card Expiry)         & Baseline & 20 & 18.77 & 2.45  & 36.87  & 11.04 \\
+                                      & Redesign & 20 & 21.56 & 15.04 & 19.63  & 19.77 \\
+        Task 3 (Account Statement)   & Baseline & 8  & 141.75 & 82.65 & 139.88 & 152.04 \\
+                                      & Redesign & 18 & 33.73 & 14.76 & 54.01  & 15.84 \\
+        Task 4 (Branch Contact)      & Baseline & 19 & 29.77 & 16.73 & 32.05  & 28.76 \\
+                                      & Redesign & 20 & 8.61  & 5.86  & 8.72   & 8.42 \\
+        Task 5 (Privacy Policy)      & Baseline & 19 & 21.46 & 13.07 & 27.03  & 19.99 \\
+                                      & Redesign & 20 & 13.87 & 8.74  & 14.09  & 15.05 \\
+        Task 6 (ATM Locator)         & Baseline & 19 & 21.80 & 2.23  & 64.19  & 3.36 \\
+                                      & Redesign & 15 & 76.60 & 57.65 & 58.13  & 54.15 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{Thesis/Figures/Results/Task_Times.png}
+    \caption[Task-time comparison]{Task-time comparison between Baseline and Redesign (PASS attempts only). Lower is better.}
+    \label{fig:task_times}
+\end{figure}
+
+\section{Qualitative Feedback Analysis}
+
+This section reports participants’ qualitative feedback on the two prototype variants. It summarizes overall preferences and presents recurring themes that were observed in user responses. Because the order of prototype exposure was random, the final \textbf{preference} question was read manually from the participant responses rather than inferred from the CSV order. In the $n=20$ completed sessions, 18 participants preferred the redesign (90\%) and 2 participants preferred the baseline (10\%).
+
+\subsection{Recurring Themes}
+
+\subsubsection{Why Participants Preferred the \textbf{Redesign}:}
+
+\textbf{1. Visual Clarity \& Reduced Complexity} (mentioned by 5 participants)
+\begin{itemize}
+    \item ``much clearer and less visual noise''
+    \item ``cleaner and easier to use''
+    \item ``much clearer UI experience''
+    \item ``more clear and easy to find all the function''
+    \item ``too complicated, you have to really go through so many steps for just a little task'' (about Baseline)
+\end{itemize}
+
+\textbf{2. Modern \& Up-to-Date Appearance} (mentioned by 2 participants)
+\begin{itemize}
+    \item ``Looks much more up to time''
+    \item ``more familiar experience''
+\end{itemize}
+
+\textbf{3. Better Information Architecture} (mentioned by 3 participants)
+\begin{itemize}
+    \item ``better structured and easier to follow''
+    \item ``intuitive and easily accessible sub menus''
+    \item ``showed me an overview of all my cards directly''
+\end{itemize}
+
+\textbf{4. Simplicity \& Ease of Use} (mentioned by 3 participants)
+\begin{itemize}
+    \item ``easier to handle''
+    \item ``minimalistic and simple to use''
+\end{itemize}
+
+\subsubsection{Why Participants Preferred the \textbf{Baseline}:}
+
+\textbf{Note:} The two baseline-preferring participants gave only short, preference-focused responses and did not elaborate on their choice.
+
+\subsection{Detailed Responses by Preference}
+
+\subsubsection{\textbf{REDESIGN Preferred} (18 responses)}
+
+\begin{table}[H]
+    \centering
+    \caption{Redesign Preference Responses}
+    \label{tab:preference_responses}
+    \small
+    \begin{tabular}{|l|l|l|l|p{6cm}|}
+        \hline
+        \textbf{Participant (Session name)} & \textbf{Age} & \textbf{HYPO} & \textbf{Gender} & \textbf{Key Quote}                                                                                          \\
+        \hline
+        fKa7TB           & 18-24        & No            & M               & ``Die Zweite''                                                                                              \\
+        \hline
+        As1YyE           & 45-54        & Yes           & M               & ``The First''                                                                                               \\
+        \hline
+        bFx5oK           & 18-24        & No            & F               & ``The second one, because it looked more modern and was easier to navigate overall.''                       \\
+        \hline
+        VKZ1sA           & 25-34        & No            & F               & ``second''                                                                                                  \\
+        \hline
+        t8HCc1           & 18-24        & Yes           & M               & ``The second one''                                                                                          \\
+        \hline
+        UXd2PB           & 18-24        & No            & F               & ``The first one. It is better structured and easier to follow.''                                            \\
+        \hline
+        Rrn2Ac           & 45-54        & Yes           & M               & ``The first one because it's easier to use.''                                                               \\
+        \hline
+        l4eGIU           & 45-54        & Yes           & F               & ``Die zweite''                                                                                              \\
+        \hline
+        fxu6ds           & 18-24        & No            & M               & ``The second version offers a much clearer UI experience, with intuitive and easily accessible sub menus.'' \\
+        \hline
+        BaAKyM           & 18-24        & No            & F               & ``The second one because it showed me an overview of all my cards directly''                                \\
+        \hline
+        QapajN           & 25-34        & Yes           & M               & ``Second. Looks much more up to time and much easier to use.''                                              \\
+        \hline
+        jSBO1A           & 18-24        & No            & M               & ``The second one, because it offered a more familiar experience.''                                          \\
+        \hline
+        IuIGBZ           & 25-34        & No            & M               & ``The second app is cleaner and easier to use''                                                             \\
+        \hline
+        QBncri           & 18-24        & No            & M               & ``First one because it was minimalistic and simple to use.''                                                \\
+        \hline
+        wrp8Ov           & 18-24        & No            & F               & ``the second one, it's more clear and easy to find all the function. the first one is too complicated''     \\
+        \hline
+        EqjXi1           & 55-64        & Yes           & F               & ``The Second one''                                                                                          \\
+        \hline
+        i1Ud0c           & 25-34        & No            & M               & ``The second one was a lot clearer and less visual noise.''                                                 \\
+        \hline
+        f7xEAk           & 25-34        & No            & M               & ``First one is easier to handle''                                                                           \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\pagebreak
+
+\subsubsection{\textbf{BASELINE Preferred} (2 responses)}
+
+\begin{table}[h]
+    \centering
+    \caption{Baseline Preference Responses}
+    \label{tab:baseline_preference_responses}
+    \begin{tabular}{|l|l|l|l|p{6cm}|}
+        \hline
+        \textbf{Participant (Session name)} & \textbf{Age} & \textbf{HYPO} & \textbf{Gender} & \textbf{Key Quote} \\
+        \hline
+        hwUM0L           & 45-54        & No            & F               & ``2.''             \\
+        \hline
+        iWgEFT           & 55-64        & No            & M               & ``2''              \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\textbf{Note:} One redesign-preferring participant (i1Ud0c) noted a specific Baseline advantage: ``all of the features that are connected to `helping the customer' are always located at the bottom of the page when scrolling.''

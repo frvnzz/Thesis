@@ -1,83 +1,199 @@
-\chapter{Design and Implementation of Prototype}
+\chapter{Design and Implementation of the Prototype}
 \label{ch:design_implementation}
 
-This chapter describes the creation of the baseline Figma replica and the
-redesigned prototype, including key design decisions informed by the heuristic
-evaluation findings.
+This chapter describes the development of the baseline Figma replica and the
+redesigned prototype. It discusses the key design decisions that have been informed by the heuristic evaluation findings as well as the theoretical concepts introduced in Chapter~\ref{ch:background}.
+
+\section{Technical Background of the Original Application}
+\label{sec:tech_stack}
+
+The HYPO NOE mobile banking application is a hybrid application built using Apache Cordova (WebView \texttt{org.apache.cordova.engine.SystemWebView}; confirmed via Android Debug Bridge). Apache Cordova is a native container that renders a web application and provides access to device-specific APIs like biometric authentication or system services.
+
+Chrome remote debugging (\texttt{chrome://inspect/\#devices}) showed that the app loads the user interface from an ordinary URL (e.g., \url{https://internetbanking.hyponoe.at/banking/extensions.xhtml}). This shows that the application's UI is delivered as a web application with each view corresponding to a specific URL. As a result, assets such as stylesheets, images, and UI components are part of a publicly accessible web structure and were used for the baseline prototype in Chapter~\ref{sec:baseline_prototype} accordingly.
+
+The application does not provide internationalization and is only available in German. Regarding device orientation, the UI is mainly designed for portrait mode. Android devices can technically display landscape orientation, but the interface is not optimized for it (iOS has orientation lock in place). Furthermore, the application does not use any native UI elements (like Material U, Liquid Glass, etc.).
 
 \section{Baseline Figma Prototype (Current App Replica)}
 \label{sec:baseline_prototype}
 
-This section explains the rationale for creating a high-fidelity replica of the
-current app and describes the main screens and navigation flows that were
-replicated. (Main flows for the upcoming comparative user study, dummy data
-used, etc.)
+This section discusses the development and reasoning for a recreation of the current HYPO NOE mobile banking app as an interactive Figma prototype. All Figma exports of the baseline screens can be viewed in full in Appendix~\ref{app:baseline}.
 
-\subsection{Rationale for a Baseline Replica}
-\label{subsec:baseline_rationale}
+To ensure consistent testing conditions, a replica prototype of the existing HYPO NOE mobile banking application was developed using Figma. It serves as the baseline for the comparative study and enables testing without the need for an account to access the application. This considerably expands the potential participant pool.
 
-This subsection justifies the need for the controlled baseline version to ensure
-consistent testing conditions.
-
-% Why a Figma replica was needed (consistent testing conditions)
-
-
-\subsection{Screens and Navigation Flows}
-\label{subsec:baseline_screens}
-
-This subsection details which screens and flows were replicated and how dummy
-data was used.
-
-% Which screens/flows were replicated, dummy data
-
+The baseline prototype was confined to the same scope as the heuristic evaluation, which was guided by the findings of \cite{BankCustomersCementing}. Subsequently, the previously identified screens (see Table~\ref{tab:selected-screens}) have been copied for the baseline prototype. Since the application is web-based (see Section~\ref{sec:tech_stack}), all necessary assets were directly accessible and exported. Each selected screen was then reconstructed as a 1:1 replica in Figma. The original layout, typography, and visual appearance were maintained without any design modifications.
 
 \section{Redesigned Figma Prototype}
 \label{sec:redesign_prototype}
 
-This section presents the redesigned prototype, covering the design decisions,
-how previously identified issues were addressed/changed, and how the HYPO NOE
-brand identity was maintained.
+In this section, the implementation of the redesigned prototype will be explained alongside any rationale and decisions behind it. All Figma exports of the redesigned screens can be viewed in full in Appendix~\ref{app:redesign}.
 
 \subsection{Design Decisions}
 \label{subsec:design_decisions}
+Key design decisions to differentiate the redesigned prototype from the existing state of the application include:
+\begin{description}
+    \item[Landing Page] The quick check is removed in favor of a clear, easy-to-read landing page upon entering the application. This addresses issues identified in Subsection~\ref{subsec:he_h4} and Subsection~\ref{subsec:he_h6}.
 
-This subsection outlines the key design decisions based on the heuristic
-evaluation findings and the literature.
+    \item[Login Screen] The start page (Figure~\ref{fig:baseline-extensions}) is removed entirely. The prototype directly launches the main landing page, which emulates the behavior of a Login screen, with automatic biometric identification for already logged-in users. This relates to findings in Subsection~\ref{subsec:he_h3}.
 
-% Key design decisions based on heuristic findings and literature
+    \item[Visual Identity] The main UI colors are changed as described in Chapter~\ref{subsec:brand_identity}.
 
+    \item[Verbose Footer] The long footer (See Figure~\ref{fig:long-website-footer}) was removed in favor of separate entries in the User Profile section for the information initially stored in the footer. This addresses issues identified in Subsection~\ref{subsec:he_h8}.
 
-\subsection{Addressing Identified Usability and Hedonic Issues}
-\label{subsec:addressing_issues}
+    \item[Navigation Element] The Navigation was changed from a Hamburger Menu style dropdown (see Figure~\ref{fig:baseline-finanzuebersicht}) to a bottom navigation bar. This bar contains entries for \texttt{Home}, \texttt{Accounts}, \texttt{Service}, and \texttt{Profile}. This was done for the sake of reachability and consistency with other applications. Hamburger menus hide navigation items, which drastically limits discoverability \parencite{HamburgerMenusHidden}. Furthermore, placing navigation at the bottom of the screen improves one-handed reachability, as most users interact with their phones using only one thumb \parencite{HowUsersReally}. Lastly, bottom navigation bars are a standard pattern for both Android and iOS. This is to guarantee consistency across known applications \parencite{TabBars, NavigationBarMaterial}.
+\end{description}
 
-This subsection maps each identified problem to its corresponding design
-solution in the redesign.
-
-% How each identified problem was addressed in the redesign
-
+To stay in line with the original application, the redesign only features a light mode option for the user interface. The redesigned prototype does not feature any native UI elements to stay true to the tech stack of the existing application.
 
 \subsection{Maintaining HYPO NOE Brand Identity}
 \label{subsec:brand_identity}
 
-This subsection describes how the brand colours, typography, and tone of voice
-were preserved in the redesign.
+\definecolor{brandNavy}{HTML}{01386D}
+\definecolor{brandBlue}{HTML}{0385C9}
+\definecolor{brandYellow}{HTML}{FED500}
+\definecolor{colSuccess}{HTML}{1A7F4B}
+\definecolor{colWarning}{HTML}{B85C00}
+\definecolor{colError}{HTML}{C0392B}
+\definecolor{colPending}{HTML}{6D4C9E}
+\definecolor{colNeutral}{HTML}{6D6D6D}
+\definecolor{colSurface}{HTML}{FFFFFF}
+\definecolor{colBorder}{HTML}{E9E9E9}
+\definecolor{colBodyText}{HTML}{1B1B1B}
+\definecolor{colHeading}{HTML}{1B1B1B}
 
-% How brand colours, typography, tone of voice were preserved
+\subsubsection*{Color System}
+The redesign has its main color palette directly inspired by the brand icon
+colors \texttt{\#01386D}, \texttt{\#0385C9}, and \texttt{\#FED500}, which can be seen in the official HYPO NOE logo (Figure~\ref{fig:hypo_noe_logo}):
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{Thesis/Figures/hypo_noe_4c.pdf}
+    \caption{Official HYPO NOE brand logo; sourced from hyponoe.at.}
+    \label{fig:hypo_noe_logo}
+\end{figure}
+
+The dominant use of blue was not just chosen to reflect the HYPO NOE icon, but research consistently shows a connection between the color blue and the feeling of trust \parencite{elliotColorPsychologyEffects2014}. This makes the icon color a perfect choice for a financial user interface. Furthermore, the consistent use of color throughout all possible touchpoints between the HYPO NOE and its customers is shown to strengthen user trust and brand recognition even more.
+
+\begin{table}[H]
+\centering
+\caption{Color tokens used in the HYPO NOE banking UI redesign.}
+\label{tab:color_tokens}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{m{0.55cm} l l p{5.2cm}}
+\toprule
+& \textbf{Name} & \textbf{Hex} & \textbf{Role} \\
+\midrule
+\multicolumn{4}{l}{\textit{Brand colors}} \\
+\cellcolor{brandNavy}   & Deep navy      & \texttt{\#01386D} & Primary; navbar, headings, key surfaces \\
+\cellcolor{brandBlue}   & Vivid blue     & \texttt{\#0385C9} & Secondary; interactive elements, links \\
+\cellcolor{brandYellow} & Brand yellow   & \texttt{\#FED500} & Accent; CTAs and badges; used sparingly \\
+\midrule
+\multicolumn{4}{l}{\textit{Semantic colors}} \\
+\cellcolor{colSuccess}  & Success green  & \texttt{\#1A7F4B} & Confirmed transactions, positive amounts \\
+\cellcolor{colWarning}  & Amber warning  & \texttt{\#B85C00} & Unusual activity, review required \\
+\cellcolor{colError}    & Error red      & \texttt{\#C0392B} & Failed transactions, destructive actions \\
+\cellcolor{colPending}  & Pending purple & \texttt{\#6D4C9E} & In-flight / awaiting clearance \\
+\cellcolor{colNeutral}  & Neutral grey   & \texttt{\#6D6D6D} & Canceled, frozen, inactive states \\
+\midrule
+\multicolumn{4}{l}{\textit{Neutral scale}} \\
+\cellcolor{colSurface}  & Surface        & \texttt{\#FFFFFF} & Page and app background \\
+\cellcolor{colBorder}   & Border light   & \texttt{\#E9E9E9} & Dividers, input borders \\
+\cellcolor{colBodyText} & Body text      & \texttt{\#1B1B1B} & Secondary text \\
+\cellcolor{colHeading}  & Heading        & \texttt{\#1B1B1B} & Primary text \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph*{Contrast Compliance}
+Since the interfaces of the HYPO NOE fall under the EAA~\cite{DirectiveEU20192019}, they must meet WCAG~2.1 Level~AA contrast requirements (4.5:1 for normal text, 3:1 for large text and UI components). Table~\ref{tab:contrast} summarizes the contrast results for all color tokens against the white surface~(\texttt{\#FFFFFF}); checked using the WebAIM Contrast Checker\footnote{\url{https://webaim.org/resources/contrastchecker/}}.
+
+\begin{table}[H]
+\centering
+\caption{WCAG~2.1 AA contrast ratios against \texttt{\#FFFFFF}.}
+\label{tab:contrast}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{l l r l}
+\toprule
+\textbf{Token} & \textbf{Hex} & \textbf{Ratio} & \textbf{AA result} \\
+\midrule
+Deep navy      & \texttt{\#01386D} & 11.7:1 & \textcolor{colSuccess}{\textbf{Pass}} \\
+Vivid blue     & \texttt{\#0385C9} &  4.0:1 & \textcolor{colWarning}{\textbf{Large/UI only}} \\
+Brand yellow   & \texttt{\#FED500} &  1.4:1 & \textcolor{colError}{\textbf{Decorative only}} \\
+\midrule
+Success green  & \texttt{\#1A7F4B} &  5.0:1 & \textcolor{colSuccess}{\textbf{Pass}} \\
+Amber warning  & \texttt{\#B85C00} &  4.6:1 & \textcolor{colSuccess}{\textbf{Pass}} \\
+Error red      & \texttt{\#C0392B} &  5.4:1 & \textcolor{colSuccess}{\textbf{Pass}} \\
+Pending purple & \texttt{\#6D4C9E} &  6.6:1 & \textcolor{colSuccess}{\textbf{Pass}} \\
+Neutral grey   & \texttt{\#6D6D6D} &  5.2:1 & \textcolor{colSuccess}{\textbf{Pass}} \\
+\midrule
+Body text      & \texttt{\#1B1B1B} & 17.2:1 & \textcolor{colSuccess}{\textbf{Pass}} \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Redesign Overview}
 \label{sec:redesign_overview}
 
-This section provides a summary of the most significant design changes and a
-before/after comparison of key screens.
+In this section, the redesign will be discussed alongside listing the chosen assets. Lastly, there will be direct comparisons between the original application and the redesign to give an understanding of what has been changed.
 
 \subsection{Key Design Changes}
 \label{subsec:key_changes}
 
-% Summary of the most significant design changes made
+\paragraph*{Font}
+The original application's main font is defined in the publicly available CSS as
+\texttt{"Arial", "Helvetica Neue", "Helvetica", "sans-serif"}. For the sake of a static, high-fidelity redesign prototype, the font “Inter” will be chosen. This font is a modern, screen-optimized alternative. Additionally, this font is open source and licensed under the SIL Open Font License.
 
+\paragraph*{Iconography}
+The original application uses bespoke icons, which appear relatively dated, as illustrated in Figure~\ref{fig:baseline-finanzuebersicht}, for example. For the sake of the redesign, icons from Flowbite were chosen across the entire prototype. These icons are open-source and licensed under the MIT License.
 
 \subsection{Before/After Comparison of Key Screens}
 \label{subsec:before_after}
 
-% Side-by-side figures comparing baseline vs. redesigned screens
+Below are some key screen comparisons between the original design and the proposed redesign, covering the main dashboard (Figure~\ref{fig:main-screen-comparison}), savings account overview (Figure~\ref{fig:savings-account-comparison}), and card management view (Figure~\ref{fig:card-view-comparison}). The footer of all the baseline designs has been removed, to reduce redundancy; the full original screenshots can be viewed in Appendix~\ref{app:baseline}.
+
+%---------------- Main Screen ----------------%
+\begin{figure}[h]
+    \centering
+    \subfigure[Baseline: Main screen]{%
+        \includegraphics[width=0.48\textwidth]{Thesis/Figures/internetbanking.hyponoe.at/banking/short/short_banking_finanzuebersicht.png}
+        \label{fig:baseline-main}
+    }
+    \hfill
+    \subfigure[Redesign: Main screen]{%
+        \includegraphics[width=0.48\textwidth]{Figures/Redesign/Homescreen.png}
+        \label{fig:redesign-main}
+    }
+    \caption[Dashboard comparison: Baseline vs. Redesign]{Comparison of the main dashboard screen between the baseline and redesigned prototype.}
+    \label{fig:main-screen-comparison}
+\end{figure}
+
+%---------------- Savings Account ----------------%
+\begin{figure}[h]
+    \centering
+    \subfigure[Baseline: Savings account overview]{%
+        \includegraphics[width=0.48\textwidth]{Thesis/Figures/internetbanking.hyponoe.at/banking/short/short_banking_sparkonto_1.png}
+        \label{fig:baseline-savings}
+    }
+    \hfill
+    \subfigure[Redesign: Savings account overview]{%
+        \includegraphics[width=0.48\textwidth]{Figures/Redesign/Kontouebersicht-Sparkonto_1.png}
+        \label{fig:redesign-savings}
+    }
+    \caption[Savings account overview comparison]{Comparison of the savings account overview screen between the baseline and redesigned prototype.}
+    \label{fig:savings-account-comparison}
+\end{figure}
+
+%---------------- Card View ----------------%
+\begin{figure}[h]
+    \centering
+    \subfigure[Baseline: Card view]{%
+        \includegraphics[width=0.48\textwidth]{Thesis/Figures/internetbanking.hyponoe.at/banking/short/short_banking_bezahlverfahren.png}
+        \label{fig:baseline-card}
+    }
+    \hfill
+    \subfigure[Redesign: Card view]{%
+        \includegraphics[width=0.48\textwidth]{Figures/Redesign/Karten.png}
+        \label{fig:redesign-card}
+    }
+    \caption[Card management screen comparison]{Comparison of the card management / payment methods screen between the baseline and redesigned prototype.}
+    \label{fig:card-view-comparison}
+\end{figure}
