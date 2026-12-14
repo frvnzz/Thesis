@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Informed Redesign of the HYPO NOE Mobile Banking App | Franz-Aurel Huber</title>
+  <meta name="description" content="Bachelor's thesis by Franz-Aurel Huber, University of Applied Sciences St. Pölten, 2026.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><style>path{stroke:%23111}@media(prefers-color-scheme:dark){path{stroke:%23fff}}</style><path stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M12 6.03v13m0-13c-2.819-.831-4.715-1.076-8.029-1.023A.99.99 0 0 0 3 6v11c0 .563.466 1.014 1.03 1.007 3.122-.043 5.018.212 7.97 1.023m0-13c2.819-.831 4.715-1.076 8.029-1.023A.99.99 0 0 1 21 6v11c0 .563-.466 1.014-1.03 1.007-3.122-.043-5.018.212-7.97 1.023'/></svg>">
+  <style>
+    :root { color-scheme: light dark; --bg: #fff; --text: #1b1b1b; --muted: #5c5c5c; --line: #d8d8d8; --accent: #077a64; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #1c1c1c; --text: #ededed; --muted: #a6a6a6; --line: #3a3a3a; --accent: #3fc9ad; }
+    }
+    * { margin: 0; box-sizing: border-box; }
+    body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; background: var(--bg); color: var(--text); font: 1rem/1.45 Helvetica, Arial, sans-serif; }
+    header { display: flex; align-items: baseline; justify-content: space-between; gap: 2rem; padding: .8rem 1.25rem; border-bottom: 1px solid var(--line); }
+    h1 { font-size: 1rem; font-weight: 700; }
+    p { color: var(--muted); font-size: .875rem; }
+    nav { display: flex; gap: 1.25rem; white-space: nowrap; font-size: .875rem; }
+    a { color: var(--accent); text-underline-offset: .2em; }
+    iframe { flex: 1; width: 100%; border: 0; }
+    @media (max-width: 768px) {
+      header { flex-direction: column; justify-content: flex-start; gap: 1.5rem; padding: 2.5rem 1.5rem; border: 0; }
+      h1 { font-size: 1.75rem; line-height: 1.2; margin-bottom: .75rem; }
+      p, nav { font-size: 1rem; }
+      iframe { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Informed Redesign of the HYPO NOE Mobile Banking App</h1>
+      <p>Bachelor's thesis by Franz-Aurel Huber, University of Applied Sciences St. Pölten, 2026</p>
+    </div>
+    <nav>
+      <a href="thesis.pdf">Open PDF (38 MB)</a>
+      <a href="https://github.com/frvnzz/Thesis">GitHub</a>
+    </nav>
+  </header>
+  <iframe title="Thesis PDF"></iframe>
+  <script>
+    // Only load the 38 MB PDF where the viewer is visible.
+    if (matchMedia('(min-width: 769px)').matches) document.querySelector('iframe').src = 'thesis.pdf';
+  </script>
+</body>
+</html>
