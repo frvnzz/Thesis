@@ -1,35 +1,285 @@
 \chapter{Heuristic Evaluation of the HYPO NOE App}
 \label{ch:heuristic_evaluation}
 
-This chapter describes and presents the results of the heuristic evaluation on
-the current HYPO NOE mobile banking app using Nielsen's 10 usability heuristics.
+This chapter describes and presents the results of the heuristic evaluation conducted on the current HYPO NOE mobile banking application using Nielsen's 10 Usability Heuristics, as introduced in Subsection~\ref{subsec:nielsen_heuristics}. This evaluation serves as the first step for the upcoming redesign, in that it outlines some immediately noticeable usability issues. 
 
 \section{Procedure}
 \label{sec:he_procedure}
 
-This section explains how the heuristic evaluation was conducted, including the
-reasoning for the single-evaluator approach.
+\paragraph*{Experimental Environment}
+The entire heuristic evaluation was carried out on a ONEPLUS 6T (A6013) running LineageOS 22.2, which is a stable, open-source Android 15 distribution (running API level 35). The installed System WebView was \texttt{com.android.webview} version 144.0.7559.76. LineageOS has been installed following the official installation guide, and it has not been modified in any way. Automatic app updates for the HYPO NOE app, as well as automatic Android updates, were disabled during the evaluation period. This was done to guarantee stable behavior of the app and the Android system. The default language of the device was set to English (US).
 
-% How the heuristic evaluation was conducted Single evaluator (author as
-% long-term user), rationale for this choice
+\paragraph*{Application Version and Binary Reproducibility}
+The analyzed application was the Android package \texttt{at.hyponoe.mobilebanking}, provided by the HYPO NOE Landesbank für Niederösterreich und Wien AG through the Google Play Store. 
+The specific version that was evaluated can be seen in Table~\ref{tab:app_version}.
 
+\begin{table}[H]
+\centering
+\caption{HYPO NOE App - Analyzed Version Metadata}
+\label{tab:app_version}
+\begin{tabular}{@{}ll@{}}
+\hline
+\textbf{Property} & \textbf{Value} \\
+\hline
+versionName     & 4.9.49 \\
+versionCode     & 409498585 \\
+minSdkVersion   & 26 \\
+targetSdkVersion & 35 \\
+\hline
+\end{tabular}
+\end{table}
 
-\section{Evaluation Criteria (Nielsen's Heuristics)}
-\label{sec:he_criteria}
+\paragraph*{Acquisition of Application and Runtime Information}
+The application metadata (version information, SDK levels, signing information) and runtime environment data (Android version, WebView version, device model) were checked using standard Android Debug Bridge (ADB) commands. Namely \texttt{dumpsys package}, \texttt{getprop}, and \texttt{dumpsys webviewupdate}.
 
-This section details the application of each of Nielsen's 10 heuristics to the
-current HYPO NOE app, including the severity rating scale used.
+\paragraph*{App Access}
+For the purpose of the heuristic evaluation and the development of the baseline Figma prototype, the author’s own personal banking account was used to interact with the application, as most views and features require a user account.
 
-% Application of Nielsen's 10 heuristics to the current app Severity rating
-% scale used
+\paragraph*{Evaluator and Methodology}
+The heuristic evaluation was conducted by a single evaluator: the author of this
+thesis. While Nielsen originally recommends the involvement of three to five evaluators to maximize identified usability issues \parencite{10UsabilityHeuristics}, a single-evaluator approach was used here to be in line with the scope of a bachelor's thesis. This limitation is acknowledged, and the findings should be viewed accordingly.
 
+\paragraph*{Scope and Feature Selection}
+Given the depth of user flows, the number of possible views in a mobile banking application, and the scope constraints of a bachelor's thesis, the heuristic evaluation had to be confined in a meaningful way. It was limited to the flows and screens associated with the eight most valued features of mobile banking applications. These features were determined based on the findings of \cite{BankCustomersCementing}, which surveyed 3,836 U.S. mobile banking users on which currently available features on their mobile banking app they considered most valuable.
+
+The eight highest-ranked features from that survey were:
+
+\begin{enumerate}
+    \item Checking account balances (74.4\%)
+    \item Transferring money between accounts (52.9\%)
+    \item Depositing a check using a mobile camera (52.5\%)
+    \item Reviewing transactions (51.4\%)
+    \item Paying bills (48.1\%)
+    \item Accessing account statements (39.6\%)
+    \item Managing account alerts (34.1\%)
+    \item Sending money to another person (33.6\%)
+\end{enumerate}
+
+From this insight and an initial, extensive free roam of the HYPO NOE app, the following screens were chosen to be evaluated and consequently redesigned for this thesis:
+
+\begin{table}[H]
+\centering
+\caption{Screens selected for evaluation and redesign}
+\label{tab:selected-screens}
+\begin{tabular}{|l|p{10cm}|}
+    \hline
+    \textbf{View} & \textbf{Description} \\
+    \hline
+    /banking/extensions.xhtml & The first screen after opening the app. It offers options like mobile banking, quick check, and starting a new transaction; logging in is required for all. (see Fig.~\ref{fig:baseline-extensions}) \\
+    \hline
+    /banking/finanzuebersicht & The main screen shown after login, displaying account balances. (see Fig.~\ref{fig:baseline-finanzuebersicht}) \\
+    \hline
+    /banking/girokonto & The main view of a checking account. This is reused if a user has multiple ones. (see Fig.~\ref{fig:baseline-girokonto}) \\
+    \hline
+    /banking/sparkonto & The main view of a savings account. This is reused if a user has multiple ones. (see Fig.~\ref{fig:baseline-sparkonto-1}, \ref{fig:baseline-sparkonto-2}) \\
+    \hline
+    /banking/neuerauftrag & The view for a new transaction. (see Fig.~\ref{fig:baseline-neuerauftrag}) \\
+    \hline
+    /banking/schliessfach & The view for accessing or generating documents like bank statements. (see Fig.~\ref{fig:baseline-schliessfach}) \\
+    \hline
+    /banking/mitteilungen & The view for accessing notifications from the bank. (see Fig.~\ref{fig:baseline-mitteilungen}) \\
+    \hline
+    /banking/dashboard & The “Meine Startseite” (home screen) dashboard. It provides an overview with shortcuts and widgets; despite its name, it is not the default screen after login. (see Fig.~\ref{fig:baseline-dashboard}) \\
+    \hline
+    /banking/bezahlverfahren & The view for debit and credit cards that are linked to the account. (see Fig.~\ref{fig:baseline-bezahlverfahren}) \\
+    \hline
+    /quickcheck/finanzuebersicht & A “quick check” version of the account overview, intended for faster access but still requiring full login. (see Fig.~\ref{fig:baseline-qc-finanzuebersicht}) \\
+    \hline
+    /quickcheck/girokonto & A “quick check” version of the checking account view, intended for faster access but still requiring full login. (see Fig.~\ref{fig:baseline-qc-girokonto}) \\
+    \hline
+\end{tabular}
+\end{table}
+
+The names of the views in the above table were chosen to reflect the URLs of the views. This is due to the web-based nature of this app, where each view corresponds to a specific URL. A more detailed explanation of the application's technical stack will follow in Chapter~\ref{ch:design_implementation}.
+
+The heuristic evaluation was conducted for each screen listed in Table~\ref{tab:selected-screens}. The views were reviewed against all ten heuristics as described in Appendix~\ref{app:nielsen}. Each identified issue was recorded with a written description and a severity rating using the four-point scale proposed by Nielsen \parencite{10UsabilityHeuristics}. The full severity scale is provided in Appendix~\ref{app:severity}.
 
 \section{Findings}
 \label{sec:he_findings}
 
-This section presents the identified usability and hedonic issues. They will be
-organised by heuristic, along with severity ratings and supporting screenshots.
+This section presents the identified usability and hedonic issues. They will be organized by the heuristics, and feature severity ratings and supporting screenshots to better illustrate the explained problems.
 
-% Answers RQ1 and RQ2 Present identified usability problems organised by
-% heuristic Severity ratings, screenshots/figures of problematic screens
-% Hedonic/aesthetic issues identified
+\subsection{Visibility of System Status}
+\label{subsec:he_h1}
+
+Across all the aforementioned, evaluated views, the application has insufficient visibility of system status of any kind. The app does not have any loading indicators, apart from two seemingly random, unrelated areas:
+
+A small spinner inside the logout button, which is only sporadically visible and has no discernible pattern to it (Figure~\ref{fig:logout_spinner}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{Thesis/Figures/Logout_Spinner.png}
+    \caption[Logout button loading spinner]{Logout button displaying a small, inconsistent loading spinner with limited visibility to the user. Screenshot from the HYPO NOE mobile banking app (v4.9.49).}
+    \label{fig:logout_spinner}
+\end{figure}
+
+A Horizontal Dots Pulse Loading indicator only when carrying out a SEPA Instant Credit Transfer (Echtzeitüberweisung) and waiting for it to process (Figure~\ref{fig:instant_transfer_loading}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{Thesis/Figures/Instant_Credit_Transfer_Loading.png}
+    \caption[SEPA Instant Credit Transfer loading indicator]{Horizontal dots pulse loading indicator displayed during SEPA Instant Credit Transfer processing. Screenshot from the HYPO NOE mobile banking app (v4.9.49).}
+    \label{fig:instant_transfer_loading}
+\end{figure}
+
+The issue affects all other evaluated views and was assigned a severity rating of \textbf{3}.
+
+\subsection{Match Between System and the Real World}
+\label{subsec:he_h2}
+
+For this heuristic, two main, recurring issues were identified in the heuristic evaluation. The first one is transaction entries in \texttt{/banking/girokonto} and \texttt{/banking/sparkonto} showing booking metadata instead of neatly formatted transaction entries showing only the transaction date, recipient or vendor, and amount (Figure~\ref{fig:verbose-transaction-history-entry}, Severity \textbf{3}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{Thesis/Figures/Transaction_History_Entry.png}
+    \caption[Transaction History Entry with metadata]{Transaction History Entry with verbose metadata visible.}
+    \label{fig:verbose-transaction-history-entry}
+\end{figure}
+
+Secondly, due to the web-based nature of the app, there is a prominent footer visible on all screens except for the \texttt{/banking/extensions.xhtml} screen. This footer is rather large and in some cases, where there is minor information visible in the view, the footer is even longer than the actual information of the specific page (Figure~\ref{fig:long-website-footer}, Severity \textbf{2}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{Thesis/Figures/Footer.png}
+    \caption[Website Footer]{Long Website Footer. Screenshot from the HYPO NOE mobile banking app (v4.9.49).}
+    \label{fig:long-website-footer}
+\end{figure}
+
+An additional minor issue that was identified was the language inconsistency in one of the application's features. In \texttt{/banking/neuerauftrag}, the payment details scanning interface is in the device's default language as opposed to the rest of the app, which is only available in German (Figure~\ref{fig:payment-details-scanning}, Severity \textbf{2}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{Thesis/Figures/Payment_Details_Scanning.png}
+    \caption[Language mismatch in payment scanning]{Language mismatch in the payment details scanning interface. Screenshot from the HYPO NOE mobile banking app (v4.9.49).}
+    \label{fig:payment-details-scanning}
+\end{figure}
+
+\subsection{User Control and Freedom}
+\label{subsec:he_h3}
+
+Several views restrict user control and autonomy by displaying non-dismissible content. Most notably, a scam warning banner in \texttt{/banking/extensions.xhtml} and a transaction verification card in \texttt{/banking/neuerauftrag} permanently occupy screen-space and can not be dismissed (Figure~\ref{fig:non-collapsible-banners}, Severity \textbf{3}).
+
+\begin{figure}[H]
+    \centering
+    \subfigure[Scam warning banner]{\includegraphics[width=0.48\textwidth]{Thesis/Figures/Scam_Warning_Banner.png}}
+    \hfill
+    \subfigure[Transaction verification card]{\includegraphics[width=0.48\textwidth]{Thesis/Figures/Transaction_Verification_Card.png}}
+    \caption[Non-dismissible UI elements]{Non-dismissible UI elements permanently occupying screen space. Screenshots from the HYPO NOE mobile banking app (v4.9.49).}
+    \label{fig:non-collapsible-banners}
+\end{figure}
+
+Similarly, every time a user opens \texttt{/banking/schliessfach}, a non-collapsible block of introductory and legal text is visible (Severity \textbf{2}).
+
+Most critically, the behavior of the transaction detail popups of all views featuring a transaction history (Quickcheck and Banking) has a flaw, which directly contradicts the default Android back navigation pattern. If the pop-up modal is opened and a user uses the device's back button or gesture functionality, the app navigates back to the view that precedes the history in the user flow rather than closing the pop-up (Severity \textbf{4}).
+
+\subsection{Consistency and Standards}
+\label{subsec:he_h4}
+
+The general user-flow of the application has a general inconsistency: the default screen after login is \texttt{/banking/finanzuebersicht}. In the hamburger menu Navigation, this is labelled as "Finanzen / Übersicht", while "Meine Startseite" corresponds to \texttt{/banking/dashboard}. Although this mismatch is configurable in the user settings, the relevant setting is buried under "Mein Banking" and is not intuitive to locate (Severity \textbf{2}).
+
+In \texttt{/banking/dashboard}, widget headings have distinctly different text lengths, which results in inconsistent font sizes due to scaling and subsequently disrupts the visual hierarchy, plus the three-dot menu icons next to the headings are vertically misaligned with the corresponding titles (Figure~\ref{fig:inconsistent-font-icon}, Severity \textbf{2}).
+
+\begin{figure}[H]
+    \centering
+    \subfigure[Debitcard Widget]{\includegraphics[width=0.48\textwidth]{Thesis/Figures/Region_Debitkarte.png}}
+    \hfill
+    \subfigure[Account Overview Widget]{\includegraphics[width=0.48\textwidth]{Thesis/Figures/Region_Kontouebersicht.png}}
+    \caption[Dashboard widgets with inconsistent scaling]{Two example dashboard widgets showing the inconsistent font scaling and icon alignment issue.}
+    \label{fig:inconsistent-font-icon}
+\end{figure}
+
+In \texttt{/banking/extensions.xhtml}, the navigation buttons are presented as a uniform grid of identically-sized blue squares, with the exception of the primary "Mobile Banking" button at the top. The order of the navigation elements does not align with the core functionality of a banking app either and follows an arbitrary hierarchy with the "Quick Check" option being at the very bottom right (Figure~\ref{fig:navigation-button-excerpt}, Severity \textbf{2}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{Thesis/Figures/Navigation_Button_Squares.png}
+    \caption{Navigation grid (excerpt).}
+    \label{fig:navigation-button-excerpt}
+\end{figure}
+
+\subsection{Error Prevention}
+\label{subsec:he_h5}
+
+In \texttt{/banking/finanzuebersicht}, the expand arrow for revealing recent transactions inline is very small and positioned inside the account card. This leads to frequent, unintentional taps on the account card, which brings a view-change to a main view of the account (Figure~\ref{fig:small-expand-arrow}, Severity \textbf{3}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{Thesis/Figures/Small_Expand_Arrow.png}
+    \caption{Account Card with small expand arrow.}
+    \label{fig:small-expand-arrow}
+\end{figure}
+
+In \texttt{/banking/schliessfach}, to delete a document, a user first has to activate a delete mode via an orange button with a trash icon. After that, the delete control is rendered right next to another button with no visual separation or padding (Severity \textbf{3}).
+
+\subsection{Recognition Rather Than Recall}
+\label{subsec:he_h6}
+
+Transaction entries in both the full banking views (\texttt{/banking/girokonto}) and the quick check views (\texttt{/quickcheck/girokonto}) render verbose, technical booking text, rather than simple, human-readable recipient names or merchant information (Severity \textbf{3}). This was already shown in Figure~\ref{fig:verbose-transaction-history-entry}.
+
+As mentioned in Subsection~\ref{subsec:he_h4}, in the \texttt{/banking/extensions.xhtml} view, the "Quick Check" option is positioned at the bottom-right of the scrollable grid. This requires a user to scroll to discover it despite its name, which implies immediate access (Severity \textbf{3}).
+
+\subsection{Flexibility and Efficiency of Use}
+\label{subsec:he_h7}
+
+In \texttt{/banking/girokonto}, 30 transactions are rendered immediately after entering the view. The transactions are not paginated and are displayed in a continuously scrolling list with the entries all looking like the one shown in Figure~\ref{fig:verbose-transaction-history-entry} (Severity \textbf{3}).
+
+The counterpart in \texttt{/quickcheck/girokonto} shows the opposite end of this extreme. This view only shows the transaction entries of the current day by default and requires a user to explicitly press "Suchzeitraum erweitern" (Expand search period) to see more (Figure~\ref{fig:quick-check-history-entries}, Severity \textbf{3}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Thesis/Figures/Quickcheck_History_Entries.png}
+    \caption{Transaction History in Quick Check view.}
+    \label{fig:quick-check-history-entries}
+\end{figure}
+
+In \texttt{/banking/schliessfach}, bank statements can only be downloaded. There is no option to preview them in the app, which forces a user to leave the application context to read the document (Severity \textbf{3}).
+
+\subsection{Aesthetic and Minimalist Design}
+\label{subsec:he_h8}
+
+This heuristic showed the highest number of severe findings across the evaluated views.
+
+Starting with the persistently visible footer, which was already mentioned in Subsection~\ref{subsec:he_h2}. Because it intruded on the overall design, this was also assigned a severity of \textbf{4} in this heuristic.
+
+In \texttt{/banking/extensions.xhtml}, the scam warning banner and the persistent device/system information (e.g., "ONEPLUS A6013", Android version, app version) together take up about half of the initially visible screen and cannot be dismissed (Figure~\ref{fig:persistent-device-version-information}, Severity \textbf{4}).
+
+\begin{figure}[H]
+    \centering
+    \subfigure[Continuously visible Device Information]{\includegraphics[width=0.48\textwidth]{Thesis/Figures/Quickcheck_Device_Information.jpg}}
+    \hfill
+    \subfigure[Continuously visible Version Information]{\includegraphics[width=0.48\textwidth]{Thesis/Figures/Quickcheck_Version_Information.jpg}}
+    \caption[Persistent device information]{Persistent device and version information occupying a large portion of the visible screen. Images taken from the HYPO NOE mobile banking app (v4.9.49).}
+    \label{fig:persistent-device-version-information}
+\end{figure}
+
+Another previously mentioned flaw, which was discussed in Subsection~\ref{subsec:he_h2}, is the transaction history list, which has verbose, non-descriptive text and no clear visual hierarchy (Severity \textbf{4}).
+
+\subsection{Help Users Recognize, Diagnose, and Recover from Errors}
+\label{subsec:he_h9}
+
+A generic technical error message appeared inconsistently while interacting with the app for a long time during the evaluation. This error seems to be triggered after a session timeout, but it did not appear consistently. This leads to the problem of a user not knowing the error at hand or how to recover from it (Figure~\ref{fig:generic_technical_error}, Severity \textbf{4}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Thesis/Figures/Generic_Technical_Error.png}
+    \caption[Non-descriptive error message]{Non-descriptive technical error message preventing proper error diagnosis. Screenshot from the HYPO NOE mobile banking app (v4.9.49).}
+    \label{fig:generic_technical_error}
+\end{figure}
+
+\subsection{Help and Documentation}
+\label{subsec:he_h10}
+
+The initial entry screen (\texttt{/banking/extensions.xhtml}) has no visible access to help, an FAQ, or user support. This forces a user to log in before having any access to this information (Severity \textbf{2}). 
+In the quick check views, the "Internetbanking-Hotline" link present in the footer (different from the one from the banking views, shown in Figure~\ref{fig:long-website-footer}) navigates to a non-existent website\footnote{\url{https://www.hyponoe.at/de/produkte-und-leistungen/electronic-banking/hotline}} in the default browser (Figure~\ref{fig:quick-check-footer-link-error}, Severity \textbf{3}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{Thesis/Figures/Quickcheck_Footer.png}
+    \caption[QuickCheck Footer Link to non-existent website]{QuickCheck Footer Link leading to a non-existent website. Screenshot from the HYPO NOE mobile banking app (v4.9.49).}
+    \label{fig:quick-check-footer-link-error}
+\end{figure}
+
+\section{Summary and Implications for the Redesign}
+\label{sec:he_summary}
+
+The heuristic evaluation showed several usability issues across all ten of Nielsen's heuristics. Particularly severe problems were found in aesthetic and minimalist design, visibility of system status, and user control. Additionally, critical findings include the lack of loading indicators, verbose transaction displays, non-dismissible UI elements, and navigation patterns that contradict Android or iOS conventions. These findings will directly inform the redesign with a clear emphasis on clear visual hierarchy, native mobile patterns, and creating a more modern, minimalist interface.

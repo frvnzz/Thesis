@@ -19,7 +19,7 @@
 
 % ============= Settings for the Work =============
 
-\input{Settings}
+\input{Thesis/Settings}
 %Dokumentklasse without end dot ;-)
 %\documentclass[a4paper,twoside,11pt, numbers=noenddot]{scrreprt
 %\PassOptionsToPackage[english,ngerman]{babel}
@@ -87,10 +87,11 @@
 \usepackage{csquotes}
 
 \usepackage{graphicx, subfigure}
+\usepackage{subcaption}
 \usepackage{eso-pic}
 
 \usepackage{lmodern}
-\usepackage{color}
+\usepackage[table]{xcolor}
 \usepackage{transparent}
 
 %\usepackage[style=apa, backend=biber]{biblatex}
@@ -137,11 +138,12 @@
 
 %Package for using the [H] option on graphics to force them into place
 \usepackage{float}
+\usepackage{placeins}
 
 %iPython packages:
 %\usepackage{graphicx} % Used to insert images
 \usepackage{adjustbox} % Used to constrain images to a maximum size 
-\usepackage{color} % Allow colors to be defined
+\usepackage[table]{xcolor} % Allow colors to be defined
 \usepackage{enumerate} % Needed for markdown enumerations to work
 \usepackage{geometry} % Used to adjust the document margins
 \usepackage{amsmath} % Equations
@@ -159,7 +161,17 @@
     % internal navigation ('pdf bookmarks' for the table of contents,
     % internal cross-reference links, web links for URLs, etc.)
 \usepackage{hyperref}
+\usepackage{xurl}
 \usepackage{longtable} % longtable support required by pandoc >1.10
+\usepackage{booktabs}  % professional table rules (\toprule, \midrule, \bottomrule)
+\usepackage{pdfpages}
+
+% Pandoc compatibility: defines \tightlist used in Markdown-to-LaTeX conversions
+% Prevents compilation errors when including Pandoc-generated documents
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}%
+  \setlength{\parskip}{0pt}%
+}
 
 % embedding of audio/video files etc.
 % \usepackage{attachfile}
@@ -274,12 +286,7 @@
   \selectlanguage{english}
 \fi
 
-% Select the right main page ;-)
-\ifUseGermanVersion
-  \input{TemplateElements/TitelPage_de}
-\else
-  \input{TemplateElements/TitelPage_en}
-\fi
+\input{Thesis/TemplateElements/TitelPage_en}
 
 % \part No numbering in the table of contend
 \makeatletter
@@ -290,21 +297,10 @@
 \pagenumbering{Roman}
 
 \pagestyle{plain}
-\ifUseGermanVersion
-  \include{TemplateElements/a_Erklaerung}
-\else
-  \include{TemplateElements/a_Declaration}
-\fi
+\include{Thesis/TemplateElements/a_Declaration}
 
 \newpage
-\ifUseGermanVersion
-  \include{Chapters/b_Kurzfassung}
-  \include{Chapters/b_Abstract}
-
-\else
-  \include{Chapters/b_Abstract}
-  %\include{Chapters/b_Kurzfassung}
-\fi
+\include{Thesis/Chapters/b_Abstract}
 
 
 \newpage
@@ -324,14 +320,14 @@
 % =            CONTENTS            =
 % ================================*/
 
-\include{Chapters/01_Introduction}
-\include{Chapters/02_Background}
-\include{Chapters/03_Heuristic_Evaluation}
-\include{Chapters/04_Design_Implementation}
-\include{Chapters/05_Comparative_Study}
-\include{Chapters/06_Results}
-\include{Chapters/07_Discussion}
-\include{Chapters/08_Conclusion}
+\include{Thesis/Chapters/01_Introduction}
+\include{Thesis/Chapters/02_Background}
+\include{Thesis/Chapters/03_Heuristic_Evaluation}
+\include{Thesis/Chapters/04_Design_Implementation}
+\include{Thesis/Chapters/05_Comparative_Study}
+\include{Thesis/Chapters/06_Results}
+\include{Thesis/Chapters/07_Discussion}
+\include{Thesis/Chapters/08_Conclusion}
 
 \pagestyle{plain}
 
@@ -360,18 +356,18 @@
   \addcontentsline{toc}{chapter}{List of Figures}
   \listoffigures
   % Tables
-  \newpage
+  % \newpage
   \addcontentsline{toc}{chapter}{List of Tables}
   \listoftables
   % Listings
-  \newpage
-  \addcontentsline{toc}{chapter}{List of Listings}
-  \lstlistoflistings
-  \newpage
+  % \newpage
+  % \addcontentsline{toc}{chapter}{List of Listings}
+  % \lstlistoflistings
+  % \newpage
 \fi
 
 % ============================================
-\include{Chapters/Appendix}
+\input{Thesis/Chapters/Appendix}
 
 
 % ============================================

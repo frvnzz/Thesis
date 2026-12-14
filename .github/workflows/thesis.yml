@@ -1,0 +1,63 @@
+name: Thesis
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Compile LaTeX source
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Compile
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: Thesis/main.tex
+          texlive_version: "2026"
+
+      - name: Fail on unresolved references
+        run: |
+          if grep -E "LaTeX Warning: (Reference|Citation|There were undefined)" build/main.log; then
+            echo "::error::Unresolved references or citations, see log above"
+            exit 1
+          fi
+
+  deploy:
+    name: Publish to GitHub Pages
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+      contents: read
+    concurrency:
+      group: pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      # The site serves the PDF from the repository, not the one compiled above.
+      - name: Assemble site
+        run: |
+          mkdir _site
+          cp site/index.html _site/
+          cp Huber_Thesis.pdf _site/thesis.pdf
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v5

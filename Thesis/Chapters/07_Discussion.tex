@@ -1,54 +1,69 @@
 \chapter{Discussion}
 \label{ch:discussion}
 
-This chapter interprets the results, systematically addresses each research
-question, and discusses the broader implications and limitations of the study.
+The comparative study clearly showed an overall improvement of the informed redesign prototype over the current state of the HYPO NOE mobile banking application. This is visible in quantitative and qualitative data. The SUS score increased from 47.62 for the baseline prototype to 79.88 for the redesign, which is a clear indication of an improvement in perceived usability. Furthermore, the UEQ-S of the redesign also showed higher values overall. Therefore, the redesign was not just perceived as more usable but also as more pleasant, modern, and clear.
 
-\section{Interpretation of Heuristic Findings}
-\label{sec:discuss_heuristic}
+The qualitative feedback strongly backs this assumption as well. As seen in Chapter~\ref{ch:results}, only two people preferred the baseline prototype over the informed redesign. Most participants, on the other hand, described the redesign as cleaner, having less visual noise, and being easier to navigate. Several participants called the redesign more modern and familiar, which suggests that the visual and structural changes achieved the goal of improving the impression of the application. This is in line with the changes described in Chapter~\ref{ch:design_implementation}, most notably the removal of the footer, the addition of a bottom navigation bar, and a clearer landing page. At the same time, the task-time results show that the redesign did not improve every task equally well. In particular, Task 6 (ATM locator) took longer in the redesign than in the baseline prototype. This is important to mention because it shows that a better overall experience does not implicitly mean that the performance of each feature is better. Several participants mentioned that the ATM locator was difficult to find. Many suggested that it should be placed under Service, Home, or another more obvious location. This shows that the redesign did improve the overall structure and aesthetics, but did introduce changes that still need better integration for discoverability.
 
-This section discusses what the heuristic evaluation results reveal about the
-current app and how the findings relate to the existing literature.
-
-% What do the heuristic evaluation results reveal about the current app? How do
-% findings relate to the literature (e.g., common banking app issues)?
-
-
-\section{Interpretation of Comparative Study Results}
-\label{sec:discuss_comparative}
-
-This section interprets the SUS and UEQ-S score differences and examines how the
-qualitative feedback aligns with the quantitative data.
-
-% What do the SUS and UEQ-S score differences mean in practice? How do
-% participants' qualitative comments align with quantitative data?
-
+With all this considered, the redesign significantly improves usability and user perception, but there is still room for improvement when it comes to targeted refinements for secondary feature discoverability.
 
 \section{Addressing the Research Questions}
 \label{sec:discuss_rqs}
 
-This section provides a systematic answer to each research question (RQ1--RQ5)
-based on the collected results.
+\subsection*{RQ1: What are the current usability and user experience problems of the HYPO NOE mobile app?}
 
-% Systematic answer to each RQ (RQ1--RQ5) based on the results
+The heuristic evaluation revealed that the current application has several usability problems that affect the interaction flow. Most notably, weak visibility of system status, inconsistent navigation behavior, poor error feedback, and a lack of flexibility in some user flows. In practical terms, this means that the application often requires users to go through multiple steps to achieve a simple task. The evaluation also showed that the application suffers from an inconsistent and cluttered structure. The long footer, the verbose transaction representations, the small interactive targets, and the hidden quick check access all make the application feel dated and slow to use. This was also mentioned by participants of the comparative study.
 
+\subsection*{RQ2: What are the current hedonic (aesthetic, emotional) problems of the HYPO NOE mobile app?}
 
-\section{Implications for Mobile Banking Design}
-\label{sec:implications}
+The hedonic problems of the current app are closely connected to its visual structure. The interface is filled with visual noise, a heavy footer, and a relatively old-fashioned layout. Instead of giving users the feeling of being calm, clean, trustworthy, and supportive, the app often feels cramped and overloaded.
 
-This section discusses broader takeaways for mobile banking design, including
-cross-domain design transfer and accessibility considerations.
+This is especially relevant in a banking application, where perceived trust and clarity are important. A visually complex interface can create the impression that the system is harder to understand than it actually might be. The proposed redesign addressed this by simplifying the layout and using a clearer approach to the user interface.
 
-% Broader takeaways: what can other banking apps learn? Cross-domain design
-% transfer (automotive UI → banking) Accessibility considerations and EAA
-% compliance
+\subsection*{RQ3: How can the HYPO NOE mobile app be improved in terms of aesthetics, usability, and overall UX while maintaining the HYPO NOE brand identity?}
 
+The redesign shows that the application can be improved without sacrificing the connection to the HYPO NOE brand identity. The brand colors were used in the UI but applied in a more structured and restrained way. The redesign also introduced a bottom navigation bar, removed the intrusive footer in favor of separate interaction buttons, and simplified the landing page. These changes improved both aesthetics and usability. The interface became more modern and easier to read and navigate while still being clearly identifiable as a HYPO NOE product.
+
+\subsection*{RQ4: To what extent does the redesigned prototype improve perceived usability compared to the current app?}
+
+The redesign improves perceived usability to a high degree. This is supported by the strong SUS increase and by the participant feedback described in Chapter~\ref{ch:results}. The UEQ-S pragmatic quality score also improved clearly. This indicates that the redesign was perceived as more efficient and more straightforward to use.
+
+Contrary to that, the task results show that perceived usability and task-specific efficiency are not always the exact same thing. Although the redesign was generally rated better, some users still struggled with feature discoverability, especially for the ATM locator. This means that the redesign successfully improved the overall usability, but some secondary navigation paths still need research and refinement.
+
+\subsection*{RQ5: To what extent does the redesigned prototype improve hedonic/UX factors (aesthetics, attractiveness, stimulation) compared to the current app?}
+
+The redesign improved the hedonic UX factors clearly. Participants repeatedly described the redesign as cleaner, more modern, and less confusing. The UEQ-S hedonic quality score supports these statements and shows that the redesign is not only more usable but also more appealing and stimulating.
+
+This is an important finding because it confirms that the redesign also improved the emotional quality of the app.
 
 \section{Limitations}
 \label{sec:limitations}
 
-This section acknowledges the limitations of this study and their potential
-impact on the findings.
+\paragraph*{Prototype Fidelity}
+The baseline prototype approach for the comparative user study has serious limitations that have to be considered. An aspect that was not investigated with this approach was the general technical maturity of the system. Things like loading times, bugs, and other technical errors were not part of the user study due to this approach.
 
-% Single-evaluator heuristic evaluation Figma prototype vs. real app Sample size
-% and representativeness Counterbalancing effectiveness Potential order effects
+\paragraph*{Unmoderated Remote Testing}
+Second, the user study was conducted completely unmoderated and remote via Useberry. While this enables natural participation, it also limits the control over the testing environment. Some participants may have been distracted, misunderstood certain tasks, or submitted an unwanted response without any supervision.
+
+\paragraph*{Scenario-Based Tasks}
+Third, the tasks that were described in Chapter~\ref{sec:tasks_procedure} are scenario-based and may not capture long-term interaction errors. All participants completed the tasks without any real financial stakes, time pressure, or personal account relevance. This may influence their engagement and decision-making behavior.
+
+\paragraph*{Order and Learning Effects}
+Fourth, although the study implemented randomized exposure to mitigate order effects, learning and familiarity effects may have still been present. Participants who may have been influenced by their first experience when interacting with the second prototype.
+
+\paragraph*{Bilingual Context}
+Fifth, the study was conducted in a bilingual context. This follows standard practice for validated questionnaires; nevertheless, there could have been subtle translation or interpretation effects.
+
+\paragraph*{UEQ-S Instrument Incompleteness}
+The UEQ-S survey inadvertently contained only seven of the standard eight item pairs, omitting \textit{usual–leading edge}. This occurred because the survey design was based on a figure from \cite{schreppConstructionBenchmarkUser2017} found on ResearchGate, which presented an incomplete version of the instrument showing only seven items rather than the complete eight-item UEQ-S. To enable calculation of standardized UEQ-S scores, neutral values (0) were assigned to the missing item for all participants post-hoc, as recommended by the thesis supervisor. In the official UEQ-S Excel calculation sheet, this corresponds to a value of 4 on the scale. While this approach maintains comparability between baseline and redesign conditions (both affected equally), it may result in slightly compressed hedonic/pragmatic quality scores compared to studies using the complete instrument. The comparative findings remain valid as both prototypes were evaluated under identical conditions.
+
+\section*{Implications for Mobile Banking Design}
+\label{sec:implications}
+
+The thesis shows that mobile banking interfaces benefit strongly from a user interface design that reduces visual noise and makes the main user flows immediately visible and simple. The transfer of cross-domain principles from automotive interfaces turned out to be useful in this context. Particularly, minimalism, intuitiveness, and distraction minimization were effective principles for the redesign.
+
+However, the study also shows that minimalism must not come at the cost of discoverability. If a feature is important, but less frequently used, it still needs to be placed in a way that users can find without effort, as shown by the ATM locator task.
+
+Another important implication concerns accessibility and older users. Better spacing and larger touch targets can support users with weaker vision. The redesign moves in this direction, but accessibility was not tested directly with assistive technologies or with a dedicated accessibility sample. For banking applications, this remains an important area for further work because of regulatory reasons and for the sake of inclusion.
+
+Finally, the study confirms that visual consistency matters in mobile banking. A coherent design system improves the visual impression among users and supports their trust, orientation, and task completion. This is particularly relevant for banking apps, where users expect reliability and low interaction effort.
