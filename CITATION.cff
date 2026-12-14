@@ -1,20 +1,22 @@
-# TODO: Check content before finalizing thesis
-
 cff-version: 1.2.0
-message: "If you use this thesis or reference this work, please cite it as below."
+message: "If you reference this thesis, please cite it as below."
+type: dataset # CFF only allows "software" or "dataset" here; the thesis itself is the preferred citation
+title: "Informed Redesign of the HYPO NOE Mobile Banking App: Evaluating Usability and User Experience through a Proposed User Interface Redesign"
 authors:
   - family-names: "Huber"
     given-names: "Franz-Aurel"
-title: "Informed Redesign of the HYPO NOE Mobile Banking App: Evaluating Usability and User Experience through a Proposed User Interface Redesign"
-type: dataset
+date-released: "2026-05-06"
+url: "https://frvnzz.github.io/Thesis/"
+repository-code: "https://github.com/frvnzz/Thesis"
 preferred-citation:
   type: thesis
   thesis-type: "Bachelor's thesis"
+  title: "Informed Redesign of the HYPO NOE Mobile Banking App: Evaluating Usability and User Experience through a Proposed User Interface Redesign"
   authors:
     - family-names: "Huber"
       given-names: "Franz-Aurel"
-  title: "Informed Redesign of the HYPO NOE Mobile Banking App: Evaluating Usability and User Experience through a Proposed User Interface Redesign"
   institution:
     name: "University of Applied Sciences St. Pölten"
   year: 2026
-  url: "https://github.com/frvnzz/Thesis"
+  month: 5
+  url: "https://frvnzz.github.io/Thesis/thesis.pdf"
