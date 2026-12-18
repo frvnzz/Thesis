@@ -25,7 +25,7 @@ Based on the 20 participants who completed the study. SUS and UEQ-S are mean sco
 | UEQ-S overall (1 to 7) | 3.77 | 4.83 |
 | Preferred version | 2 participants | 18 participants |
 
-Chapter 6 of the thesis contains the full analysis, Section 7.2 the limitations.
+One of the eight UEQ-S items was missing from the survey and was set to neutral for both versions. Chapter 6 of the thesis contains the full analysis, Section 7.2 the limitations.
 
 ## Contents
 
