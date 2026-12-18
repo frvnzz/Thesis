@@ -13,6 +13,8 @@ jobs:
   build:
     name: Compile LaTeX source
     runs-on: ubuntu-latest
+    outputs:
+      artifact: ${{ steps.site.outputs.artifact }}
     steps:
       - uses: actions/checkout@v7
 
@@ -29,6 +31,23 @@ jobs:
             exit 1
           fi
 
+      # The site serves the PDF from the repository, not the one compiled above.
+      # The name is unique per attempt, a second artifact with the same name breaks the deployment.
+      - name: Assemble site
+        id: site
+        if: github.event_name != 'pull_request'
+        run: |
+          mkdir _site
+          cp site/* _site/
+          cp Huber_Thesis.pdf _site/thesis.pdf
+          echo "artifact=github-pages-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
+        with:
+          name: ${{ steps.site.outputs.artifact }}
+          path: _site
+
   deploy:
     name: Publish to GitHub Pages
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
@@ -37,27 +56,13 @@ jobs:
     permissions:
       pages: write
       id-token: write
-      contents: read
     concurrency:
       group: pages
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v7
-
-      # The site serves the PDF from the repository, not the one compiled above.
-      - name: Assemble site
-        run: |
-          mkdir _site
-          cp site/* _site/
-          cp Huber_Thesis.pdf _site/thesis.pdf
-
-      - uses: actions/configure-pages@v6
-
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: _site
-
       - id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: ${{ needs.build.outputs.artifact }}
