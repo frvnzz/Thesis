@@ -22,7 +22,8 @@
       :root { --bg: #1c1c1c; --text: #ededed; --muted: #a6a6a6; --line: #3a3a3a; --accent: #3fc9ad; }
     }
     * { margin: 0; box-sizing: border-box; }
-    body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; background: var(--bg); color: var(--text); font: 1rem/1.45 Helvetica, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); font: 1rem/1.45 Helvetica, Arial, sans-serif; }
+    main { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
     header { display: flex; align-items: baseline; justify-content: space-between; gap: 2rem; padding: .8rem 1.25rem; border-bottom: 1px solid var(--line); }
     h1 { font-size: 1rem; font-weight: 700; }
     p { color: var(--muted); font-size: .875rem; }
@@ -38,17 +39,19 @@
   </style>
 </head>
 <body>
-  <header>
-    <div>
-      <h1>Informed Redesign of the HYPO NOE Mobile Banking App</h1>
-      <p>Bachelor's thesis by Franz-Aurel Huber, University of Applied Sciences St. Pölten, 2026</p>
-    </div>
-    <nav>
-      <a href="thesis.pdf">Open PDF (38 MB)</a>
-      <a href="https://github.com/frvnzz/Thesis">GitHub</a>
-    </nav>
-  </header>
-  <iframe title="Thesis PDF"></iframe>
+  <main>
+    <header>
+      <div>
+        <h1>Informed Redesign of the HYPO NOE Mobile Banking App</h1>
+        <p>Bachelor's thesis by Franz-Aurel Huber, University of Applied Sciences St. Pölten, 2026</p>
+      </div>
+      <nav>
+        <a href="thesis.pdf">Open PDF (38 MB)</a>
+        <a href="https://github.com/frvnzz/Thesis">GitHub</a>
+      </nav>
+    </header>
+    <iframe title="Thesis PDF"></iframe>
+  </main>
   <script>
     // Only load the 38 MB PDF where the viewer is visible.
     if (matchMedia('(min-width: 769px)').matches) document.querySelector('iframe').src = 'thesis.pdf';
