@@ -10,10 +10,10 @@
   <meta property="og:url" content="https://frvnzz.github.io/Thesis/">
   <meta property="og:title" content="Informed Redesign of the HYPO NOE Mobile Banking App">
   <meta property="og:description" content="Bachelor's thesis by Franz-Aurel Huber, University of Applied Sciences St. Pölten, 2026.">
-  <meta property="og:image" content="https://frvnzz.github.io/Thesis/preview.png">
+  <meta property="og:image" content="https://frvnzz.github.io/Thesis/social-preview.png">
   <meta property="og:image:width" content="2560">
   <meta property="og:image:height" content="1280">
-  <meta property="og:image:alt" content="Account overview in the baseline prototype (left) and in the redesign (right)">
+  <meta property="og:image:alt" content="Title of the thesis next to the home screen of the redesigned app, with the original app partly visible behind it">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><style>path{stroke:%23111}@media(prefers-color-scheme:dark){path{stroke:%23fff}}</style><path stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M12 6.03v13m0-13c-2.819-.831-4.715-1.076-8.029-1.023A.99.99 0 0 0 3 6v11c0 .563.466 1.014 1.03 1.007 3.122-.043 5.018.212 7.97 1.023m0-13c2.819-.831 4.715-1.076 8.029-1.023A.99.99 0 0 1 21 6v11c0 .563-.466 1.014-1.03 1.007-3.122-.043-5.018.212-7.97 1.023'/></svg>">
   <style>
@@ -22,7 +22,8 @@
       :root { --bg: #1c1c1c; --text: #ededed; --muted: #a6a6a6; --line: #3a3a3a; --accent: #3fc9ad; }
     }
     * { margin: 0; box-sizing: border-box; }
-    body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; background: var(--bg); color: var(--text); font: 1rem/1.45 Helvetica, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); font: 1rem/1.45 Helvetica, Arial, sans-serif; }
+    main { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
     header { display: flex; align-items: baseline; justify-content: space-between; gap: 2rem; padding: .8rem 1.25rem; border-bottom: 1px solid var(--line); }
     h1 { font-size: 1rem; font-weight: 700; }
     p { color: var(--muted); font-size: .875rem; }
@@ -38,17 +39,19 @@
   </style>
 </head>
 <body>
-  <header>
-    <div>
-      <h1>Informed Redesign of the HYPO NOE Mobile Banking App</h1>
-      <p>Bachelor's thesis by Franz-Aurel Huber, University of Applied Sciences St. Pölten, 2026</p>
-    </div>
-    <nav>
-      <a href="thesis.pdf">Open PDF (38 MB)</a>
-      <a href="https://github.com/frvnzz/Thesis">GitHub</a>
-    </nav>
-  </header>
-  <iframe title="Thesis PDF"></iframe>
+  <main>
+    <header>
+      <div>
+        <h1>Informed Redesign of the HYPO NOE Mobile Banking App</h1>
+        <p>Bachelor's thesis by Franz-Aurel Huber, University of Applied Sciences St. Pölten, 2026</p>
+      </div>
+      <nav>
+        <a href="thesis.pdf">Open PDF (38 MB)</a>
+        <a href="https://github.com/frvnzz/Thesis">GitHub</a>
+      </nav>
+    </header>
+    <iframe title="Thesis PDF"></iframe>
+  </main>
   <script>
     // Only load the 38 MB PDF where the viewer is visible.
     if (matchMedia('(min-width: 769px)').matches) document.querySelector('iframe').src = 'thesis.pdf';

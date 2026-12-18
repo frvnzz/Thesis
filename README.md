@@ -33,7 +33,7 @@ One of the eight UEQ-S items was missing from the survey and was set to neutral 
 | --- | --- |
 | `Huber_Thesis.pdf` | The thesis as submitted on 6 May 2026, except for one redaction in Figure 3.2 that was enlarged afterwards |
 | `Thesis/` | LaTeX source, exported from Overleaf |
-| `site/` | GitHub Pages site that shows the PDF, and the preview image above |
+| `site/` | GitHub Pages site that shows the PDF, and the preview images |
 
 ## Building from source
 
