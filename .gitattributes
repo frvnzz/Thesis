@@ -1,0 +1,4 @@
+* text=auto
+
+# Build config written in Perl, would otherwise show up in the language statistics
+.latexmkrc linguist-detectable=false
