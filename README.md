@@ -3,7 +3,7 @@
 **Evaluating Usability and User Experience through a Proposed User Interface Redesign**
 
 Bachelor's thesis by Franz-Aurel Huber, [Creative Computing](https://www.ustp.at/en/study-programmes/media-digital-technologies/creative-computing), University of Applied Sciences St. Pölten (USTP), May 2026.
-Advisor: FH-Prof. Dr. Victor Adriel de Jesus Oliveira, BSc MSc
+Advisor: [FH-Prof. Dr. Victor Adriel de Jesus Oliveira, BSc MSc](https://www.ustp.at/en/about-us/staff-a-z/de-jesus-oliveira-victor-adriel)
 
 [Read online](https://frvnzz.github.io/Thesis/) · [PDF in this repository](Huber_Thesis.pdf) (84 pages, 38 MB)
 
